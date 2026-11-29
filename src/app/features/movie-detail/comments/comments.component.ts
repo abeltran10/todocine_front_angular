@@ -86,6 +86,22 @@ export class ComentariosMovieComponent implements OnInit {
   
 }
 
+  private marcarTieneRespuestas(parentId: number): void {
+    this.comentarios.update((lista) =>
+      lista.map((c) => (c.id === parentId ? { ...c, hasReplies: true } : c))
+    );
+   
+    const actualizado = new Map<number, Comentario[]>();
+    for (const [clave, hijos] of this.respuestasPorPadre.entries()) {
+      actualizado.set(
+        clave,
+        hijos.map((r) => (r.id === parentId ? { ...r, hasReplies: true } : r))
+      );
+    }
+    this.respuestasPorPadre = actualizado;
+    this.respuestas.set(actualizado);
+  }
+
   getRespuestas(comentarioId: number) {
       this.comentarioService.getRespuestasByComentario(comentarioId).subscribe({
           next: (comentarios) => {
@@ -173,7 +189,12 @@ export class ComentariosMovieComponent implements OnInit {
     };
 
     this.movieComentarioService.guardarComentario(this.movieId, comentario).subscribe({
-      next: (comentario) => this.getRespuestas(parentId),
+      next: (comentario) => {
+        this.textoRespuesta = '';
+        this.comentarioAbiertoId = null;
+        this.marcarTieneRespuestas(parentId);
+        this.getRespuestas(parentId);
+      },
       error: (error) => this.errorMessage.emit(error?.error?.message ?? 'Error publicando la respuesta')
     }) 
 
@@ -181,25 +202,38 @@ export class ComentariosMovieComponent implements OnInit {
   }
 
  emitirVoto(comentarioId: number | null, voto: number, parentId: number | null = null): void {
-  if (!this.currentUsername) return;
-  if (!comentarioId) return;
+    if (!this.currentUsername) return;
+    if (!comentarioId) return;
 
-  const votoPayLoad: VotoComentario = {
-    username: this.currentUsername,
-    comentarioId: comentarioId,
-    voto: voto
-  };
+    const votoPayLoad: VotoComentario = {
+      username: this.currentUsername,
+      comentarioId: comentarioId,
+      voto: voto
+    };
 
-  this.comentarioService.votarComentario(comentarioId, votoPayLoad).subscribe({
-    next: (comentario) => {
-      if (parentId) {
-        this.getRespuestas(parentId);
-      } else {
-        this.loadComentariosByMovie();
+    this.comentarioService.votarComentario(comentarioId, votoPayLoad).subscribe({
+      next: (comentario) => {
+        if (parentId) {
+          this.getRespuestas(parentId);
+        } else {
+          this.loadComentariosByMovie();
+        }
+      },
+      error: (error) =>
+        this.errorMessage.emit(error?.error?.message ?? 'Error valorando el comentario')
+    });
+ }
+
+  eliminarComentario(comentarioId: number, parentId: number | null = null) {
+    this.comentarioService.deleteComentario(comentarioId).subscribe({
+      next: () => {
+          if (parentId) {
+            this.getRespuestas(parentId);
+          } else {
+            this.loadComentariosByMovie();
+          }
       }
-    },
-    error: (error) =>
-      this.errorMessage.emit(error?.error?.message ?? 'Error valorando el comentario')
-  });
-}
+    })
+  }
+
 }
