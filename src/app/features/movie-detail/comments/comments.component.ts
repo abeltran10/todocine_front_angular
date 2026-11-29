@@ -191,7 +191,7 @@ export class ComentariosMovieComponent implements OnInit {
   };
 
   this.comentarioService.votarComentario(comentarioId, votoPayLoad).subscribe({
-    next: (comentarioActualizado) => {
+    next: (comentario) => {
       if (parentId) {
         this.getRespuestas(parentId);
       } else {
