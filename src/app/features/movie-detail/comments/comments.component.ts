@@ -247,9 +247,13 @@ export class ComentariosMovieComponent implements OnInit {
           if (parentId) {
             const respuestasPadre: Comentario[] | undefined = this.respuestasPorPadre.get(parentId);
             const replies = respuestasPadre?.filter(c => c.id !== comentarioId)
-            
-            if (!replies?.length)    
-              this.marcarTieneNoRespuestas(parentId);
+            if (!replies?.length) {
+                this.respuestasPorPadre.delete(parentId);
+                const actual = new Map<number, Comentario[]>(this.respuestasPorPadre);
+                this.respuestas.set(actual);    
+                this.marcarTieneNoRespuestas(parentId);
+            }
+              
             this.getRespuestas(parentId);
           } else {
             this.loadComentariosByMovie();
