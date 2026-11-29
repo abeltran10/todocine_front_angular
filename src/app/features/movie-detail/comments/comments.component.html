@@ -1,0 +1,243 @@
+<div class="card mt-4 shadow-sm">
+  <div class="card-header d-flex justify-content-between align-items-center py-3">
+    <h5 class="mb-0">Comentarios ({{ comentarios().length }})</h5>
+    <button
+      type="button"
+      class="btn btn-primary btn-sm"
+      (click)="toggleFormulario()"
+    >
+      {{ mostrarFormulario ? 'Cancelar' : 'Comentar' }}
+    </button>
+  </div>
+
+  <div class="card-body">
+    @if (mostrarFormulario) {
+      <div class="mb-4 p-3 rounded border">
+        <label for="textareaComentario" class="form-label fw-semibold">
+          Escribe tu comentario sobre la película
+        </label>
+        <textarea
+          id="textareaComentario"
+          class="form-control mb-2"
+          rows="3"
+          placeholder="¿Qué te ha parecido la película?"
+          [(ngModel)]="nuevoContenido"
+        ></textarea>
+        <div class="d-flex justify-content-end gap-2">
+          <button
+            type="button"
+            class="btn btn-outline-secondary btn-sm"
+            (click)="cancelarComentario()"
+          >
+            Cancelar
+          </button>
+          <button
+            type="button"
+            class="btn btn-success btn-sm"
+            [disabled]="!(nuevoContenido || '').trim()"
+            (click)="publicarComentario()"
+          >
+            Publicar
+          </button>
+        </div>
+      </div>
+    }
+
+    <div class="comentarios-scroll pe-2">
+      @for (comentario of comentarios(); track comentario.id ?? $index) {
+        @let stats = getStats(comentario);
+        @let replies = comentario.id != null ? (respuestas()?.get(comentario.id) ?? []) : [];
+
+        <div class="border-bottom pb-3 mb-3">
+          <div class="d-flex justify-content-between align-items-center mb-1">
+            <strong class="text-dark">{{ comentario.username }}</strong>
+            <small class="text-muted">{{ comentario.fecha }}</small>
+          </div>
+
+          <p class="mb-2 text-break">{{ comentario.contenido }}</p>
+
+          <div class="d-flex flex-wrap align-items-center gap-2">
+            <!-- Botón Like + lista de usuarios al pasar el ratón -->
+            <div class="voto-wrapper">
+              <button
+                type="button"
+                class="btn btn-sm"
+                [class.btn-outline-success]="stats.miVoto !== 1"
+                [class.btn-success]="stats.miVoto === 1"
+                (click)="emitirVoto(comentario.id, 1)"
+              >
+                Like ({{ stats.likes.length }})
+              </button>
+              <div class="voto-tooltip shadow-sm" role="tooltip">
+                <div class="fw-semibold mb-1">Les gusta a:</div>
+                @if (stats.likes.length > 0) {
+                  <ul class="list-unstyled mb-0">
+                    @for (user of stats.likes; track user) {
+                      <li>{{ user }}</li>
+                    }
+                  </ul>
+                } @else {
+                  <span class="text-secondary">Nadie aún</span>
+                }
+              </div>
+            </div>
+
+            <!-- Botón Dislike + lista de usuarios al pasar el ratón -->
+            <div class="voto-wrapper">
+              <button
+                type="button"
+                class="btn btn-sm"
+                [class.btn-outline-danger]="stats.miVoto !== -1"
+                [class.btn-danger]="stats.miVoto === -1"
+                (click)="emitirVoto(comentario.id, -1)"
+              >
+                Dislike ({{ stats.dislikes.length }})
+              </button>
+              <div class="voto-tooltip shadow-sm" role="tooltip">
+                <div class="fw-semibold mb-1">No les gusta a:</div>
+                @if (stats.dislikes.length > 0) {
+                  <ul class="list-unstyled mb-0">
+                    @for (user of stats.dislikes; track user) {
+                      <li>{{ user }}</li>
+                    }
+                  </ul>
+                } @else {
+                  <span class="text-secondary">Nadie aún</span>
+                }
+              </div>
+            </div>
+
+            <!-- Botón Responder -->
+            <button
+              type="button"
+              class="btn btn-link btn-sm text-decoration-none ps-1"
+              (click)="toggleRespuesta(comentario.id)"
+            >
+              {{ comentarioAbiertoId === comentario.id ? 'Cerrar respuesta' : 'Responder' }}
+            </button>
+
+            <!-- Botón Ver respuestas cuando hasReplies es true -->
+            @if (comentario.hasReplies) {
+              <button
+                type="button"
+                class="btn btn-link btn-sm text-decoration-none ps-1"
+                (click)="toggleVerRespuestas(comentario.id)"
+              >
+                {{ replies.length > 0 ? 'Respuestas (' + replies.length + ')' : 'Ver respuestas' }}
+              </button>
+            }
+          </div>
+
+          <!-- Formulario inline para responder -->
+          @if (comentarioAbiertoId === comentario.id) {
+            <div class="mt-3 ms-4 p-3 bg-light rounded border">
+              <label
+                [for]="'textareaRespuesta-' + comentario.id"
+                class="form-label small fw-semibold"
+              >
+                Responder a {{ comentario.username }}
+              </label>
+              <textarea
+                [id]="'textareaRespuesta-' + comentario.id"
+                class="form-control form-control-sm mb-2"
+                rows="2"
+                placeholder="Escribe tu respuesta..."
+                [(ngModel)]="textoRespuesta"
+              ></textarea>
+              <div class="d-flex justify-content-end gap-2">
+                <button
+                  type="button"
+                  class="btn btn-outline-secondary btn-sm"
+                  (click)="cancelarRespuesta()"
+                >
+                  Cancelar
+                </button>
+                <button
+                  type="button"
+                  class="btn btn-primary btn-sm"
+                  [disabled]="!(textoRespuesta || '').trim()"
+                  (click)="publicarRespuesta(comentario.id)"
+                >
+                  Publicar respuesta
+                </button>
+              </div>
+            </div>
+          }
+
+          <!-- Lista de respuestas cargadas desde el Map -->
+          @if (replies.length > 0) {
+            <div class="mt-3 ms-4 ps-3 border-start border-2">
+              @for (respuesta of replies; track respuesta.id ?? $index) {
+                @let replyStats = getStats(respuesta);
+
+                <div class="mb-2 pb-2 border-bottom border-light-subtle">
+                  <div class="d-flex justify-content-between align-items-center">
+                    <strong class="small text-dark">{{ respuesta.username }}</strong>
+                    <small class="text-muted">{{ respuesta.fecha }}</small>
+                  </div>
+                  <p class="mb-1 small text-break">{{ respuesta.contenido }}</p>
+
+                  <div class="d-flex align-items-center gap-2">
+                    <!-- Like en respuesta -->
+                    <div class="voto-wrapper">
+                      <button
+                        type="button"
+                        class="btn btn-sm py-0 px-2"
+                        [class.btn-outline-success]="replyStats.miVoto !== 1"
+                        [class.btn-success]="replyStats.miVoto === 1"
+                        (click)="emitirVoto(respuesta.id, 1)"
+                      >
+                        Like ({{ replyStats.likes.length }})
+                      </button>
+                      <div class="voto-tooltip shadow-sm" role="tooltip">
+                        <div class="fw-semibold mb-1">Les gusta a:</div>
+                        @if (replyStats.likes.length > 0) {
+                          <ul class="list-unstyled mb-0">
+                            @for (user of replyStats.likes; track user) {
+                              <li>{{ user }}</li>
+                            }
+                          </ul>
+                        } @else {
+                          <span class="text-secondary">Nadie aún</span>
+                        }
+                      </div>
+                    </div>
+
+                    <!-- Dislike en respuesta -->
+                    <div class="voto-wrapper">
+                      <button
+                        type="button"
+                        class="btn btn-sm py-0 px-2"
+                        [class.btn-outline-danger]="replyStats.miVoto !== -1"
+                        [class.btn-danger]="replyStats.miVoto === -1"
+                        (click)="emitirVoto(respuesta.id, -1)"
+                      >
+                        Dislike ({{ replyStats.dislikes.length }})
+                      </button>
+                      <div class="voto-tooltip shadow-sm" role="tooltip">
+                        <div class="fw-semibold mb-1">No les gusta a:</div>
+                        @if (replyStats.dislikes.length > 0) {
+                          <ul class="list-unstyled mb-0">
+                            @for (user of replyStats.dislikes; track user) {
+                              <li>{{ user }}</li>
+                            }
+                          </ul>
+                        } @else {
+                          <span class="text-secondary">Nadie aún</span>
+                        }
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              }
+            </div>
+          }
+        </div>
+      } @empty {
+        <div class="text-center text-muted py-4">
+          Aún no hay comentarios. ¡Sé el primero en opinar!
+        </div>
+      }
+    </div>
+  </div>
+</div>

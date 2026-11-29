@@ -1,0 +1,31 @@
+.comentarios-scroll {
+  max-height: 360px;
+  overflow-y: auto;
+}
+
+.voto-wrapper {
+  position: relative;
+  display: inline-block;
+}
+
+.voto-tooltip {
+  display: none;
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+  min-width: 140px;
+  max-width: 220px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  background-color: rgba(33, 37, 41, 0.96);
+  color: #ffffff;
+  font-size: 0.78rem;
+  z-index: 20;
+  white-space: nowrap;
+}
+
+.voto-wrapper:hover .voto-tooltip,
+.voto-wrapper:focus-within .voto-tooltip {
+  display: block;
+}

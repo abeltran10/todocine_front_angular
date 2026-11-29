@@ -5,6 +5,7 @@ import { ActivatedRoute } from '@angular/router';
 import { MovieService } from '../../core/services/movie.service';
 import { UsuarioMovieService } from '../../core/services/usuarioMovie.service';
 import { MovieComponent } from './movie/movie.component';
+import { ComentariosMovieComponent } from './comments/comments.component';
 
 import { MovieDetail } from '../../core/models/movieDetail.model';
 import { UsuarioMovie } from '../../core/models/usuarioMovie.model';
@@ -18,7 +19,8 @@ import { User } from '../../core/models/user.model';
   standalone: true,
   imports: [
     CommonModule,
-    MovieComponent
+    MovieComponent,
+    ComentariosMovieComponent
   ],
   templateUrl: './movie-detail.component.html'
 })
@@ -46,7 +48,7 @@ export class MovieDetailComponent implements OnInit {
        this.movieService.getDetailMovieById(movieId)
          .subscribe({
             next: (movie) => this.movieDetail.set(movie),
-            error: (error) => this.notificationService.showError(error?.error?.message ?? 'Error cargando la película')
+            error: (error) => this.showError(error?.error?.message ?? 'Error cargando la película')
          });         
     }
 
@@ -76,7 +78,7 @@ export class MovieDetailComponent implements OnInit {
                 usuarioMovie
               ).subscribe({
                 next: (movie) => this.movieDetail.set(movie),
-                error: (error) => this.notificationService.showError(error?.error?.message ?? 'Error cargando la película')
+                error: (error) => this.showError(error?.error?.message ?? 'Error cargando la película')
               });
     }
 
@@ -105,7 +107,7 @@ export class MovieDetailComponent implements OnInit {
                     this.movieDetail.set(movie);
                     this.notificationService.showSuccess(favoritos ? "Añadida película a favoritos" : "Eliminada película de favoritos");
                   },
-                  error: (error) => this.notificationService.showError(error?.error?.message ?? 'Error gestionando favoritos')
+                  error: (error) => this.showError(error?.error?.message ?? 'Error gestionando favoritos')
                   
 
             });   
@@ -133,8 +135,12 @@ export class MovieDetailComponent implements OnInit {
                       this.movieDetail.set(movie);
                       this.notificationService.showSuccess(isVista ? "Película vista" : "Película no vista");
                     },
-                    error: (error) => this.notificationService.showError(error?.error?.message ?? 'Error gestionando vista')  
+                    error: (error) => this.showError(error?.error?.message ?? 'Error gestionando vista')  
               });
+  }
+
+  showError(msg: string): void {
+    this.notificationService.showError(msg);
   }
 
 }
