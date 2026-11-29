@@ -67,14 +67,22 @@ export class ComentariosMovieComponent implements OnInit {
   }
 
   toggleVerRespuestas(comentarioId: number | null): void {
-    if (!comentarioId) return;
-    
-    // Solo pedimos al backend si aún no tenemos respuestas cargadas para este comentario
-    const yaCargadas = (this.respuestasPorPadre.get(comentarioId)?.length ?? 0) > 0;
-    if (!yaCargadas) {
-        this.getRespuestas(comentarioId);
-    }
+  if (!comentarioId) {
+    return;
   }
+
+  const yaCargadas = (this.respuestasPorPadre.get(comentarioId)?.length ?? 0) > 0;
+
+  if (yaCargadas) {
+    const actualizado = new Map(this.respuestasPorPadre);
+    actualizado.delete(comentarioId);
+    this.respuestasPorPadre = actualizado;
+    this.respuestas.set(actualizado);
+    return;
+  }
+
+  this.getRespuestas(comentarioId);
+}
 
   getRespuestas(comentarioId: number) {
       this.comentarioService.getRespuestasByComentario(comentarioId).subscribe({
