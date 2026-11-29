@@ -86,16 +86,16 @@ export class ComentariosMovieComponent implements OnInit {
   
 }
 
-  private marcarTieneRespuestas(parentId: number): void {
+  private marcarTieneRespuestas(parentId: number, hasReplies: boolean): void {
     this.comentarios.update((lista) =>
-      lista.map((c) => (c.id === parentId ? { ...c, hasReplies: true } : c))
+      lista.map((c) => (c.id === parentId ? { ...c, hasReplies } : c))
     );
    
     const actualizado = new Map<number, Comentario[]>();
     for (const [clave, hijos] of this.respuestasPorPadre.entries()) {
       actualizado.set(
         clave,
-        hijos.map((r) => (r.id === parentId ? { ...r, hasReplies: true } : r))
+        hijos.map((r) => (r.id === parentId ? { ...r, hasReplies } : r))
       );
     }
     this.respuestasPorPadre = actualizado;
@@ -193,7 +193,7 @@ export class ComentariosMovieComponent implements OnInit {
       next: (comentario) => {
         this.textoRespuesta = '';
         this.comentarioAbiertoId = null;
-        this.marcarTieneRespuestas(parentId);
+        this.marcarTieneRespuestas(parentId, true);
         this.getRespuestas(parentId);
       },
       error: (error) => this.errorMessage.emit(error?.error?.message ?? 'Error publicando la respuesta')
@@ -225,22 +225,7 @@ export class ComentariosMovieComponent implements OnInit {
     });
  }
 
-  private marcarTieneNoRespuestas(parentId: number): void {
-    this.comentarios.update((lista) =>
-      lista.map((c) => (c.id === parentId ? { ...c, hasReplies: false } : c))
-    );
-   
-    const actualizado = new Map<number, Comentario[]>();
-    for (const [clave, hijos] of this.respuestasPorPadre.entries()) {
-      actualizado.set(
-        clave,
-        hijos.map((r) => (r.id === parentId ? { ...r, hasReplies: false } : r))
-      );
-    }
-    this.respuestasPorPadre = actualizado;
-    this.respuestas.set(actualizado);
-  }
-
+ 
   eliminarComentario(comentarioId: number, parentId: number | null = null) {
     this.comentarioService.deleteComentario(comentarioId).subscribe({
       next: () => {
@@ -251,7 +236,7 @@ export class ComentariosMovieComponent implements OnInit {
                 this.respuestasPorPadre.delete(parentId);
                 const actual = new Map<number, Comentario[]>(this.respuestasPorPadre);
                 this.respuestas.set(actual);    
-                this.marcarTieneNoRespuestas(parentId);
+                this.marcarTieneRespuestas(parentId, false);
             }
               
             this.getRespuestas(parentId);
