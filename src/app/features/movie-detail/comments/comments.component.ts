@@ -102,6 +102,7 @@ export class ComentariosMovieComponent implements OnInit {
     this.respuestas.set(actualizado);
   }
 
+  
   getRespuestas(comentarioId: number) {
       this.comentarioService.getRespuestasByComentario(comentarioId).subscribe({
           next: (comentarios) => {
@@ -224,10 +225,31 @@ export class ComentariosMovieComponent implements OnInit {
     });
  }
 
+  private marcarTieneNoRespuestas(parentId: number): void {
+    this.comentarios.update((lista) =>
+      lista.map((c) => (c.id === parentId ? { ...c, hasReplies: false } : c))
+    );
+   
+    const actualizado = new Map<number, Comentario[]>();
+    for (const [clave, hijos] of this.respuestasPorPadre.entries()) {
+      actualizado.set(
+        clave,
+        hijos.map((r) => (r.id === parentId ? { ...r, hasReplies: false } : r))
+      );
+    }
+    this.respuestasPorPadre = actualizado;
+    this.respuestas.set(actualizado);
+  }
+
   eliminarComentario(comentarioId: number, parentId: number | null = null) {
     this.comentarioService.deleteComentario(comentarioId).subscribe({
       next: () => {
           if (parentId) {
+            const respuestasPadre: Comentario[] | undefined = this.respuestasPorPadre.get(parentId);
+            const replies = respuestasPadre?.filter(c => c.id !== comentarioId)
+            
+            if (!replies?.length)    
+              this.marcarTieneNoRespuestas(parentId);
             this.getRespuestas(parentId);
           } else {
             this.loadComentariosByMovie();
@@ -235,5 +257,6 @@ export class ComentariosMovieComponent implements OnInit {
       }
     })
   }
+
 
 }
