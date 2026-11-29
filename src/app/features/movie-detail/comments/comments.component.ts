@@ -79,9 +79,11 @@ export class ComentariosMovieComponent implements OnInit {
     this.respuestasPorPadre = actualizado;
     this.respuestas.set(actualizado);
     return;
+  } else {
+     this.getRespuestas(comentarioId);
   }
 
-  this.getRespuestas(comentarioId);
+  
 }
 
   getRespuestas(comentarioId: number) {
