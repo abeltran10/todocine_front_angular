@@ -180,19 +180,26 @@ export class ComentariosMovieComponent implements OnInit {
     this.cancelarRespuesta();
   }
 
-  emitirVoto(comentarioId: number | null, voto: number): void {
-    if (!this.currentUsername) return;
-    if (!comentarioId) return;
+ emitirVoto(comentarioId: number | null, voto: number, parentId: number | null = null): void {
+  if (!this.currentUsername) return;
+  if (!comentarioId) return;
 
-    const votoPayLoad: VotoComentario = {
-      username: this.currentUsername,
-      comentarioId: comentarioId,
-      voto: voto
-    };
+  const votoPayLoad: VotoComentario = {
+    username: this.currentUsername,
+    comentarioId: comentarioId,
+    voto: voto
+  };
 
-    this.comentarioService.votarComentario(comentarioId, votoPayLoad).subscribe({
-      next: (comentario) => this.nuevoComentario.set(comentario),
-      error: (error) => this.errorMessage.emit(error?.error?.message ?? 'Error valorando el comentario')
-    })
-  }
+  this.comentarioService.votarComentario(comentarioId, votoPayLoad).subscribe({
+    next: (comentarioActualizado) => {
+      if (parentId) {
+        this.getRespuestas(parentId);
+      } else {
+        this.loadComentariosByMovie();
+      }
+    },
+    error: (error) =>
+      this.errorMessage.emit(error?.error?.message ?? 'Error valorando el comentario')
+  });
+}
 }

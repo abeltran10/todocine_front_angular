@@ -64,7 +64,7 @@
               [disabled]="item.id == null"
               [class.btn-outline-success]="stats.miVoto !== 1"
               [class.btn-success]="stats.miVoto === 1"
-              (click)="emitirVoto(item.id, 1)"
+              (click)="emitirVoto(item.id, 1, item.parentId)"
             >
               Like ({{ stats.likes.length }})
             </button>
@@ -90,7 +90,7 @@
               [disabled]="item.id == null"
               [class.btn-outline-danger]="stats.miVoto !== -1"
               [class.btn-danger]="stats.miVoto === -1"
-              (click)="emitirVoto(item.id, -1)"
+              (click)="emitirVoto(item.id, -1, item.parentId)"
             >
               Dislike ({{ stats.dislikes.length }})
             </button>
