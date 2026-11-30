@@ -137,16 +137,19 @@
           }
 
           <!-- Botón Eliminar -->
-          <button
-            type="button"
-            class="btn btn-link btn-sm text-danger text-decoration-none ps-1"
-            aria-label="Eliminar comentario"
-            [disabled]="item.id == null"
-            (click)="eliminarComentario(item.id, item.parentId)"
-          >
-            <i class="fa fa-trash" aria-hidden="true"></i>
-            <span class="ms-1">Eliminar</span>
-          </button>
+           @if (item.username === currentUsername) {
+              <button
+                type="button"
+                class="btn btn-link btn-sm text-danger text-decoration-none ps-1"
+                aria-label="Eliminar comentario"
+                [disabled]="item.id == null"
+                (click)="eliminarComentario(item.id, item.parentId)"
+              >
+                <i class="fa fa-trash" aria-hidden="true"></i>
+                <span class="ms-1">Eliminar</span>
+              </button>
+           }
+          
         </div>
 
         <!-- Formulario inline para responder a este comentario o respuesta -->
