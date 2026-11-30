@@ -230,9 +230,9 @@ export class ComentariosMovieComponent implements OnInit {
     this.comentarioService.deleteComentario(comentarioId).subscribe({
       next: () => {
           if (parentId) {
-            const respuestasPadre: Comentario[] | undefined = this.respuestasPorPadre.get(parentId);
-            const replies = respuestasPadre?.filter(c => c.id !== comentarioId)
-            if (!replies?.length) {
+            const length = this.respuestasPorPadre.get(parentId)?.filter(c => c.id !== comentarioId).length;
+            
+            if (!length) {
                 this.respuestasPorPadre.delete(parentId);
                 const actual = new Map<number, Comentario[]>(this.respuestasPorPadre);
                 this.respuestas.set(actual);    
