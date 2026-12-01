@@ -197,6 +197,45 @@
           </div>
         }
       </div>
+      <!-- Botón Editar (solo si item.id existe y coincide con currentUsername) -->
+      @if (item.id != null && item.username === currentUsername) {
+        <button
+          type="button"
+          class="btn btn-link btn-sm text-decoration-none ps-1"
+          aria-label="Editar comentario"
+          (click)="iniciarEdicion(item)"
+        >
+          <i class="fa fa-pencil" aria-hidden="true"></i>
+        </button>
+      }
+
+      <!-- Formulario inline de edición -->
+      @if (comentarioEditando?.id === item.id) {
+        <div class="mt-2 p-3 rounded border bg-light text-dark">
+          <textarea
+            class="form-control form-control-sm mb-2"
+            rows="2"
+            [(ngModel)]="textoEdicion"
+          ></textarea>
+          <div class="d-flex justify-content-end gap-2">
+            <button
+              type="button"
+              class="btn btn-outline-secondary btn-sm"
+              (click)="cancelarEdicion()"
+            >
+              Cancelar
+            </button>
+            <button
+              type="button"
+              class="btn btn-primary btn-sm"
+              [disabled]="!(textoEdicion || '').trim()"
+              (click)="editComentario()"
+            >
+              Guardar cambios
+            </button>
+          </div>
+        </div>
+      }
     </ng-template>
 
     <div class="comentarios-scroll pe-2">

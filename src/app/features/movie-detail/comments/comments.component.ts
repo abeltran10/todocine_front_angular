@@ -34,6 +34,9 @@ export class ComentariosMovieComponent implements OnInit {
 
   nuevoComentario = signal<Comentario | null>(null);
 
+  comentarioEditando: Comentario | null = null;
+  textoEdicion = '';
+
   constructor(
     private comentarioService: ComentarioService,
     private movieComentarioService: MovieComentarioService) {}
@@ -67,24 +70,24 @@ export class ComentariosMovieComponent implements OnInit {
   }
 
   toggleVerRespuestas(comentarioId: number | null): void {
-  if (!comentarioId) {
-    return;
+    if (!comentarioId) {
+      return;
+    }
+
+    const yaCargadas = (this.respuestasPorPadre.get(comentarioId)?.length ?? 0) > 0;
+
+    if (yaCargadas) {
+      const actualizado = new Map(this.respuestasPorPadre);
+      actualizado.delete(comentarioId);
+      this.respuestasPorPadre = actualizado;
+      this.respuestas.set(actualizado);
+      return;
+    } else {
+      this.getRespuestas(comentarioId);
+    }
+
+    
   }
-
-  const yaCargadas = (this.respuestasPorPadre.get(comentarioId)?.length ?? 0) > 0;
-
-  if (yaCargadas) {
-    const actualizado = new Map(this.respuestasPorPadre);
-    actualizado.delete(comentarioId);
-    this.respuestasPorPadre = actualizado;
-    this.respuestas.set(actualizado);
-    return;
-  } else {
-     this.getRespuestas(comentarioId);
-  }
-
-  
-}
 
   private marcarTieneRespuestas(parentId: number, hasReplies: boolean): void {
     this.comentarios.update((lista) =>
@@ -200,6 +203,42 @@ export class ComentariosMovieComponent implements OnInit {
     }) 
 
     this.cancelarRespuesta();
+  }
+
+  iniciarEdicion(item: Comentario): void {
+    if (!item.id) return;
+    this.comentarioEditando = item;
+    this.textoEdicion = item.contenido ?? '';
+    this.comentarioAbiertoId = null; // Cierra el formulario de responder si estaba abierto
+  }
+
+  cancelarEdicion(): void {
+    this.comentarioEditando = null;
+    this.textoEdicion = '';
+  }
+
+  editComentario() {
+      const contenidoLimpio = this.textoEdicion.trim();
+      if (!contenidoLimpio || !this.comentarioEditando?.id) {
+        return;
+      }
+
+      if (!this.currentUsername) return;
+
+      const actual = this.comentarioEditando;
+      const comentarioActualizado: Comentario = {
+        ...actual,
+        contenido: contenidoLimpio        
+      };
+
+      this.movieComentarioService.guardarComentario(this.movieId, comentarioActualizado).subscribe({
+            next: (comentario) => {
+              this.loadComentariosByMovie();
+            },
+            error: (error) => this.errorMessage.emit(error?.error?.message ?? 'Error publicando el comentario')
+      });
+
+      this.cancelarComentario();
   }
 
  emitirVoto(comentarioId: number | null, voto: number, parentId: number | null = null): void {
