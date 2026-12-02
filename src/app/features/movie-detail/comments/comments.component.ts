@@ -217,6 +217,22 @@ export class ComentariosMovieComponent implements OnInit {
     this.textoEdicion = '';
   }
 
+  private actualizarEdicion(comentario: Comentario): void {
+    this.comentarios.update((lista) =>
+      lista.map((c) => (c.id === comentario.id ? { ...c, contenido: comentario.contenido } : c))
+    );
+   
+    const actualizado = new Map<number, Comentario[]>();
+    for (const [clave, hijos] of this.respuestasPorPadre.entries()) {
+      actualizado.set(
+        clave,
+        hijos.map((r) => (r.id === comentario.id ? { ...r, contenido: comentario.contenido } : r))
+      );
+    }
+    this.respuestasPorPadre = actualizado;
+    this.respuestas.set(actualizado);
+  }
+
   editComentario() {
       const contenidoLimpio = this.textoEdicion.trim();
       if (!contenidoLimpio || !this.comentarioEditando?.id) {
@@ -233,12 +249,12 @@ export class ComentariosMovieComponent implements OnInit {
 
       this.movieComentarioService.guardarComentario(this.movieId, comentarioActualizado).subscribe({
             next: (comentario) => {
-              this.loadComentariosByMovie();
+              this.actualizarEdicion(comentario);                 
             },
             error: (error) => this.errorMessage.emit(error?.error?.message ?? 'Error publicando el comentario')
       });
 
-      this.cancelarComentario();
+      this.cancelarEdicion();
   }
 
  emitirVoto(comentarioId: number | null, voto: number, parentId: number | null = null): void {
