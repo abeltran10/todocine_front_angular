@@ -7,6 +7,11 @@
     (addVote)="addVote($event.movie, $event.rating)"
     (updateVista)="updateVista($event.movie, $event.isVista)">
   </app-movie>
+  <app-comentarios-movie
+    [movieId]="movie.id"
+    [currentUsername]="usuario ? usuario.username : null"
+    (errorMessage)="showError($event)"
+  />
 } @else {
   <div class="text-center mt-5">
     <div class="spinner-border text-primary" role="status"></div>

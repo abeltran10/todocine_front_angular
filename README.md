@@ -52,7 +52,7 @@ For creating new users it is implemented Google [reCaptchav3](https://docs.cloud
 
 ## Last release
 
-- [v5.0.1](https://github.com/abeltran10/todocine_front_angular/releases/tag/v5.0.1)
+- [v5.5.0](https://github.com/abeltran10/todocine_front_angular/releases/tag/v5.5.0)
 
 ## Commands
 
@@ -118,7 +118,8 @@ This will compile your project and store the build artifacts in the `dist/` dire
 ### Movie detail
 ![movie datail](ui-screenshots/movie_detail.png)
 
-
+### Comments on movies
+![coments on movies](ui-screenshots/movie_detail.png)
 
 ### Favourites
 ![favourites](ui-screenshots/favourites.png)
