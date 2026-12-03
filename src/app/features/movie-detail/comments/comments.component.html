@@ -1,0 +1,255 @@
+<div class="card mt-4 shadow-sm">
+  <div class="card-header d-flex justify-content-between align-items-center py-3">
+    <h5 class="mb-0">Comentarios ({{ comentarios().length }})</h5>
+    <button
+      type="button"
+      class="btn btn-primary btn-sm"
+      (click)="toggleFormulario()"
+    >
+      {{ mostrarFormulario ? 'Cancelar' : 'Comentar' }}
+    </button>
+  </div>
+
+  <div class="card-body">
+    @if (mostrarFormulario) {
+      <div class="mb-4 p-3 rounded border">
+        <label for="textareaComentario" class="form-label fw-semibold">
+          Escribe tu comentario sobre la película
+        </label>
+        <textarea
+          id="textareaComentario"
+          class="form-control mb-2"
+          rows="3"
+          placeholder="¿Qué te ha parecido la película?"
+          [(ngModel)]="nuevoContenido"
+        ></textarea>
+        <div class="d-flex justify-content-end gap-2">
+          <button
+            type="button"
+            class="btn btn-outline-secondary btn-sm"
+            (click)="cancelarComentario()"
+          >
+            Cancelar
+          </button>
+          <button
+            type="button"
+            class="btn btn-success btn-sm"
+            [disabled]="!(nuevoContenido || '').trim()"
+            (click)="publicarComentario()"
+          >
+            Publicar
+          </button>
+        </div>
+      </div>
+    }
+
+    <ng-template #hiloComentario let-item="item">
+      @let stats = getStats(item);
+      @let subReplies = item.id != null ? (respuestas()?.get(item.id) ?? []) : [];
+
+      <div class="border-bottom pb-3 mb-3">
+        <div class="d-flex justify-content-between align-items-center mb-1">
+          <strong class="text-light">{{ item.username }}</strong>
+          <small class="text-muted">{{ item.fecha | date:'dd/MM/yyyy HH:mm' }}</small>
+        </div>
+
+        <p class="mb-2 text-break">{{ item.contenido }}</p>
+
+        <div class="d-flex flex-wrap align-items-center gap-2">
+          <!-- Botón Like + lista de usuarios al pasar el ratón -->
+          <div class="voto-wrapper">
+            <button
+              type="button"
+              class="btn btn-sm"
+              [disabled]="item.id == null"
+              [class.btn-outline-success]="stats.miVoto !== 1"
+              [class.btn-success]="stats.miVoto === 1"
+              (click)="emitirVoto(item.id, 1, item.parentId)"
+            >
+              <i class="fa fa-thumbs-up" aria-hidden="true"></i>
+              <span>({{ stats.likes.length }})</span>
+            </button>
+            <div class="voto-tooltip shadow-sm" role="tooltip">
+              <div class="fw-semibold mb-1">Les gusta a:</div>
+              @if (stats.likes.length > 0) {
+                <ul class="list-unstyled mb-0">
+                  @for (user of stats.likes; track user) {
+                    <li>{{ user }}</li>
+                  }
+                </ul>
+              } @else {
+                <span class="text-secondary">Nadie aún</span>
+              }
+            </div>
+          </div>
+
+          <!-- Botón Dislike + lista de usuarios al pasar el ratón -->
+          <div class="voto-wrapper">
+            <button
+              type="button"
+              class="btn btn-sm"
+              [disabled]="item.id == null"
+              [class.btn-outline-danger]="stats.miVoto !== -1"
+              [class.btn-danger]="stats.miVoto === -1"
+              (click)="emitirVoto(item.id, -1, item.parentId)"
+            >
+              <i class="fa fa-thumbs-down" aria-hidden="true"></i>
+              <span>({{ stats.dislikes.length }})</span>
+            </button>
+            <div class="voto-tooltip shadow-sm" role="tooltip">
+              <div class="fw-semibold mb-1">No les gusta a:</div>
+              @if (stats.dislikes.length > 0) {
+                <ul class="list-unstyled mb-0">
+                  @for (user of stats.dislikes; track user) {
+                    <li>{{ user }}</li>
+                  }
+                </ul>
+              } @else {
+                <span class="text-secondary">Nadie aún</span>
+              }
+            </div>
+          </div>
+
+          <!-- Botón Responder (funciona tanto en comentario raíz como en cualquier respuesta) -->
+          <button
+            type="button"
+            class="btn btn-link btn-sm text-decoration-none ps-1"
+            [disabled]="item.id == null"
+            (click)="toggleRespuesta(item.id)"
+          >
+            @if (comentarioAbiertoId === item.id) {
+              <span>Cerrar respuesta</span>
+            } @else {
+              <i class="fa fa-comment-o" aria-hidden="true"></i>
+  }
+          </button>
+
+          <!-- Botón Ver / Ocultar respuestas cuando hasReplies es true -->
+          @if (item.hasReplies) {
+            <button
+              type="button"
+              class="btn btn-link btn-sm text-decoration-none ps-1"
+              [disabled]="item.id == null"
+              (click)="toggleVerRespuestas(item.id)"
+            >
+              {{ subReplies.length > 0 ? 'Ocultar respuestas (' + subReplies.length + ')' : 'Ver respuestas' }}
+            </button>
+          }
+
+           <!-- Botón Editar (solo si item.id existe y coincide con currentUsername) -->
+          @if (item.id != null && item.username === currentUsername) {
+            <button
+              type="button"
+              class="btn btn-link btn-sm text-decoration-none ps-1"
+              aria-label="Editar comentario"
+              (click)="iniciarEdicion(item)"
+            >
+              <i class="fa fa-pencil" aria-hidden="true"></i>
+            </button>
+          }
+
+          <!-- Botón Eliminar -->
+           @if (item.username === currentUsername) {
+              <button
+                type="button"
+                class="btn btn-link btn-sm text-danger text-decoration-none ps-1"
+                aria-label="Eliminar comentario"
+                [disabled]="item.id == null"
+                (click)="eliminarComentario(item.id, item.parentId)"
+              >
+                <i class="fa fa-trash" aria-hidden="true"></i>
+              </button>
+           }
+
+          
+          
+        </div>
+
+        <!-- Formulario inline para responder a este comentario o respuesta -->
+        @if (comentarioAbiertoId === item.id) {
+          <div class="mt-3 ms-4 p-3 rounded border">
+            <label
+              [for]="'textareaRespuesta-' + (item.id ?? 'nuevo')"
+              class="form-label small fw-semibold"
+            >
+              Responder a {{ item.username }}
+            </label>
+            <textarea
+              [id]="'textareaRespuesta-' + (item.id ?? 'nuevo')"
+              class="form-control form-control-sm mb-2"
+              rows="2"
+              placeholder="Escribe tu respuesta..."
+              [(ngModel)]="textoRespuesta"
+            ></textarea>
+            <div class="d-flex justify-content-end gap-2">
+              <button
+                type="button"
+                class="btn btn-outline-secondary btn-sm"
+                (click)="cancelarRespuesta()"
+              >
+                Cancelar
+              </button>
+              <button
+                type="button"
+                class="btn btn-success btn-sm"
+                [disabled]="!(textoRespuesta || '').trim() || item.id == null"
+                (click)="publicarRespuesta(item.id!)"
+              >
+                Publicar respuesta
+              </button>
+            </div>
+          </div>
+        }
+
+        <!-- Formulario inline de edición -->
+      @if (comentarioEditando?.id === item.id) {
+        <div class="mt-2 p-3 rounded border text-dark">
+          <textarea
+            class="form-control form-control-sm mb-2"
+            rows="2"
+            [(ngModel)]="textoEdicion"
+          ></textarea>
+          <div class="d-flex justify-content-end gap-2">
+            <button
+              type="button"
+              class="btn btn-outline-secondary btn-sm"
+              (click)="cancelarEdicion()"
+            >
+              Cancelar
+            </button>
+            <button
+              type="button"
+              class="btn btn-success btn-sm"
+              [disabled]="!(textoEdicion || '').trim()"
+              (click)="editComentario()"
+            >
+              Guardar cambios
+            </button>
+          </div>
+        </div>
+      }
+
+        <!-- Sub-respuestas anidadas de forma recursiva -->
+        @if (subReplies.length > 0) {
+          <div class="mt-3 ms-4 ps-3 border-start border-2">
+            @for (subRespuesta of subReplies; track subRespuesta.id ?? $index) {
+              <ng-container *ngTemplateOutlet="hiloComentario; context: { item: subRespuesta }" />
+            }
+          </div>
+        }
+      </div>
+      
+      
+    </ng-template>
+
+    <div class="comentarios-scroll pe-2">
+      @for (comentario of comentarios(); track comentario.id ?? $index) {
+        <ng-container *ngTemplateOutlet="hiloComentario; context: { item: comentario }" />
+      } @empty {
+        <div class="text-center text-muted py-4">
+          Aún no hay comentarios. ¡Sé el primero en opinar!
+        </div>
+      }
+    </div>
+  </div>
+</div>

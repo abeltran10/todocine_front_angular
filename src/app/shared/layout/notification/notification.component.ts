@@ -5,7 +5,8 @@ import { CommonModule } from '@angular/common';
   selector: 'app-notification',
   standalone: true,
   imports: [CommonModule],
-  templateUrl: './notification.component.html'
+  templateUrl: './notification.component.html',
+  styleUrl: './notification.component.css'
 })
 export class NotificationComponent {
 

@@ -1,0 +1,9 @@
+:host {
+  position: fixed;
+  top: 3.50rem;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(92vw, 720px);
+  z-index: 1050;
+  pointer-events: none;
+}
