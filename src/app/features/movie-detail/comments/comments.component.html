@@ -158,7 +158,6 @@
                 (click)="eliminarComentario(item.id, item.parentId)"
               >
                 <i class="fa fa-trash" aria-hidden="true"></i>
-                <span class="ms-1">Eliminar</span>
               </button>
            }
 
@@ -192,7 +191,7 @@
               </button>
               <button
                 type="button"
-                class="btn btn-primary btn-sm"
+                class="btn btn-success btn-sm"
                 [disabled]="!(textoRespuesta || '').trim() || item.id == null"
                 (click)="publicarRespuesta(item.id!)"
               >
@@ -220,7 +219,7 @@
             </button>
             <button
               type="button"
-              class="btn btn-primary btn-sm"
+              class="btn btn-success btn-sm"
               [disabled]="!(textoEdicion || '').trim()"
               (click)="editComentario()"
             >
