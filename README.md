@@ -119,7 +119,7 @@ This will compile your project and store the build artifacts in the `dist/` dire
 ![movie datail](ui-screenshots/movie_detail.png)
 
 ### Comments on movies
-![coments on movies](ui-screenshots/movie_detail.png)
+![coments on movies](ui-screenshots/comments_movies.png)
 
 ### Favourites
 ![favourites](ui-screenshots/favourites.png)
