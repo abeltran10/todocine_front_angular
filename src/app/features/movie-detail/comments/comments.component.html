@@ -221,7 +221,7 @@
               type="button"
               class="btn btn-success btn-sm"
               [disabled]="!(textoEdicion || '').trim()"
-              (click)="editComentario()"
+              (click)="editComentario(item.parentId)"
             >
               Guardar cambios
             </button>
