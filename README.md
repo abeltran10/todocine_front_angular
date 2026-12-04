@@ -77,14 +77,16 @@ Once the server is running, open your browser and navigate to `http://localhost:
 
 ### Building
 
-- To build the project run:
+- To build for development run:
+
+```bash
+ng build --configuration development
+```
+
+- To build the project for production run:
 
 ```bash
 npm run build
-```
-- To build for production:
-```bash
-ng build --configuration production
 ```
 
 This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
