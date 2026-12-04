@@ -194,8 +194,6 @@ export class ComentariosMovieComponent implements OnInit {
 
     this.movieComentarioService.guardarComentario(this.movieId, comentario).subscribe({
       next: (comentario) => {
-        this.textoRespuesta = '';
-        this.comentarioAbiertoId = null;
         this.marcarTieneRespuestas(parentId, true);
         this.getRespuestas(parentId);
       },
@@ -219,14 +217,14 @@ export class ComentariosMovieComponent implements OnInit {
 
   private actualizarEdicion(comentario: Comentario): void {
     this.comentarios.update((lista) =>
-      lista.map((c) => (c.id === comentario.id ? { ...c, contenido: comentario.contenido } : c))
+      lista.map((c) => (c.id === comentario.id ? comentario : c))
     );
    
     const actualizado = new Map<number, Comentario[]>();
     for (const [clave, hijos] of this.respuestasPorPadre.entries()) {
       actualizado.set(
         clave,
-        hijos.map((r) => (r.id === comentario.id ? { ...r, contenido: comentario.contenido } : r))
+        hijos.map((r) => (r.id === comentario.id ? comentario : r))
       );
     }
     this.respuestasPorPadre = actualizado;
