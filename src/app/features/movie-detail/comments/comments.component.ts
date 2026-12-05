@@ -31,9 +31,7 @@ export class ComentariosMovieComponent implements OnInit {
   respuestas = signal<Map<number, Comentario[]> | null>(new Map<number, Comentario[]>);
 
   respuestasPorPadre: Map<number, Comentario[]> = new Map<number, Comentario[]>;
-
-  nuevoComentario = signal<Comentario | null>(null);
-
+  
   comentarioEditando: Comentario | null = null;
   textoEdicion = '';
 
@@ -81,12 +79,9 @@ export class ComentariosMovieComponent implements OnInit {
       actualizado.delete(comentarioId);
       this.respuestasPorPadre = actualizado;
       this.respuestas.set(actualizado);
-      return;
     } else {
       this.getRespuestas(comentarioId);
-    }
-
-    
+    }    
   }
 
   private marcarTieneRespuestas(parentId: number, hasReplies: boolean): void {
