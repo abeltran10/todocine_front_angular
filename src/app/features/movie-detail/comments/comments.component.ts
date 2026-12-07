@@ -275,7 +275,8 @@ export class ComentariosMovieComponent implements OnInit {
           } else {
             this.loadComentariosByMovie();
           }
-      }
+      },
+      error: (error) => this.errorMessage.emit(error?.error?.message ?? 'Error eliminando el comentario')
     })
   }
 
