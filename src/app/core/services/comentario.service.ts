@@ -35,6 +35,26 @@ export class ComentarioService {
         );
     }
 
+    insertarComentario(comentario:Comentario): Observable<Comentario> {
+        return this.http.post<Comentario>(this.baseUrl, comentario).pipe(
+            catchError(err => {
+            // Puedes loguear o transformar el error aquí
+            return throwError(() => err);
+            })
+        );
+    }
+
+    updateComentario(comentarioId: number, comentario: Comentario): Observable<Comentario> {
+        const url = `${this.baseUrl}/${comentarioId}`;
+        
+        return this.http.put<Comentario>(url, comentario).pipe(
+            catchError(err => {
+            // Puedes loguear o transformar el error aquí
+            return throwError(() => err);
+            })
+        );
+    }
+
     deleteComentario(comentarioId: number): Observable<void> {
         const url = `${this.baseUrl}/${comentarioId}`;
         
