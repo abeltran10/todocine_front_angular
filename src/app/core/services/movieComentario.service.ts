@@ -23,14 +23,5 @@ export class MovieComentarioService {
         );    
     }
 
-    guardarComentario(movieId: number, comentario: Comentario): Observable<Comentario> {
-        const url = `${this.baseUrl}/${movieId}/comentarios`;
-        
-        return this.http.put<Comentario>(url, comentario).pipe(
-            catchError(err => {
-            // Puedes loguear o transformar el error aquí
-            return throwError(() => err);
-            })
-        );
-    }
+    
 }

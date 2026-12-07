@@ -20,8 +20,6 @@ export class ComentariosMovieComponent implements OnInit {
 
   comentarios = signal<Comentario[]>([]);
 
-  errorMessage = output<string>();
-
   mostrarFormulario: boolean = false;
   nuevoContenido!: string;
 
@@ -29,11 +27,12 @@ export class ComentariosMovieComponent implements OnInit {
   textoRespuesta!: string;
 
   respuestas = signal<Map<number, Comentario[]> | null>(new Map<number, Comentario[]>);
-
   respuestasPorPadre: Map<number, Comentario[]> = new Map<number, Comentario[]>;
   
   comentarioEditando: Comentario | null = null;
   textoEdicion = '';
+
+  errorMessage = output<string>();
 
   constructor(
     private comentarioService: ComentarioService,
@@ -141,7 +140,7 @@ export class ComentariosMovieComponent implements OnInit {
       votes: null
     };
 
-    this.movieComentarioService.guardarComentario(this.movieId, comentario).subscribe({
+    this.comentarioService.insertarComentario(comentario).subscribe({
           next: (comentario) => {
              this.loadComentariosByMovie();
           },
@@ -187,7 +186,7 @@ export class ComentariosMovieComponent implements OnInit {
       votes: null
     };
 
-    this.movieComentarioService.guardarComentario(this.movieId, comentario).subscribe({
+    this.comentarioService.insertarComentario(comentario).subscribe({
       next: (comentario) => {
         const count = this.respuestasPorPadre.get(parentId)?.length;
         if (!count) this.marcarTieneRespuestas(parentId, true);
@@ -219,6 +218,7 @@ export class ComentariosMovieComponent implements OnInit {
       }
 
       if (!this.currentUsername) return;
+      if (!this.comentarioEditando.id) return;
 
       const actual = this.comentarioEditando;
       const comentarioActualizado: Comentario = {
@@ -226,7 +226,7 @@ export class ComentariosMovieComponent implements OnInit {
         contenido: contenidoLimpio        
       };
 
-      this.movieComentarioService.guardarComentario(this.movieId, comentarioActualizado).subscribe({
+      this.comentarioService.updateComentario(this.comentarioEditando.id, comentarioActualizado).subscribe({
             next: (comentario) => {
               if (parentId) {
                   this.getRespuestas(parentId); 
