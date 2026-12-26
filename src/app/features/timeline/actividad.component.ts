@@ -2,6 +2,8 @@ import { Component, OnInit, signal } from "@angular/core";
 import { HeaderComponent } from "../../shared/layout/header/header.component";
 import { NotificationService } from "../../core/services/notification.service";
 import { Paginator } from "../../core/models/paginator.model";
+import { Actividad } from "../../core/models/actividad.model";
+import { ActividadService } from "../../core/services/actividad.service";
 
 
 @Component({
@@ -17,22 +19,26 @@ import { Paginator } from "../../core/models/paginator.model";
     title: string = 'ACTIVIDAD';
     page: number = 1;
 
-    paginator: Paginator<Actividad> = signal<Paginator<Actividad> | null>(null);
+    timeline = signal<Paginator<Actividad> | null>(null);
 
     constructor(
-        private actividadService: ActividadService
+        private actividadService: ActividadService,
         private notificationService: NotificationService
       ) {}
 
     ngOnInit(): void {
-        loadActividad(1);
+        this.loadActividad(1);
     }
 
     private loadActividad(page: number = 1): void {
         this.actividadService.getTimeline(page).subscribe({
-            next: (actividad) => this.paginator.set(actividad),
-            error: (error) => 
+            next: (actividad) => this.timeline.set(actividad),
+            error: (error) => this.showErrorMessage(error?.error?.message ?? "Error al cargar la actividad en el timeline")
         });
+    }
+
+    showErrorMessage(msg: string): void {
+      this.notificationService.showError(msg);
     }
   }
   
