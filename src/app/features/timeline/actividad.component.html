@@ -55,7 +55,10 @@
                   <div class="d-flex flex-wrap justify-content-between gap-2 mb-1">
                       <div>
                           <strong class="text-white">{{ item.username }}</strong>
-                          @if (item.tipo !== 'BORRADA_LISTA') {
+                          @if (item.tipo === 'BORRADA_LISTA') {
+                            <span class="fw-semibold ms-1 text-light">{{ item.tituloReferencia }}</span>
+                          }
+                          @else {
                             <a
                               [routerLink]="getActividadRoute(item)"
                               class="fw-semibold ms-1 link-info text-decoration-none"
@@ -69,16 +72,12 @@
                       </small>
                   </div>
 
-                  <div>
-                    @if (item.detalleExtra) {
-                      <p class="mb-0 small text-light-emphasis text-break">
-                        {{ item.detalleExtra }}
-                      </p>
-                    }
-                    @if (item.tipo === 'BORRADA_LISTA') {
-                      <p class="mb-0 small text-light-emphasis text-break">{{ item.tituloReferencia }}</p>
-                    }
-                  </div>
+                  @if (item.detalleExtra) {
+                    <p class="mb-0 small text-light-emphasis text-break">
+                      {{ item.detalleExtra }}
+                    </p>
+                  }
+
                 </div>
               </div>
             </div>
