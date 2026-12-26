@@ -1,116 +1,98 @@
 <app-header [title]="title"></app-header>
 
-<section class="container py-4">
+<div>
+  <section class="container py-4">
  
-  @let data = timeline();
+    @let data = timeline();
 
-  @if (!data) {
-    <div class="text-center py-5 text-secondary">
-      <i class="fa fa-spinner fa-spin fa-2x mb-2" aria-hidden="true"></i>
-      <p class="mb-0">Cargando actividad...</p>
-    </div>
-  } @else if (data.results.length === 0) {
-    <div class="alert alert-secondary mb-0" role="status">
-      No hay actividad reciente para mostrar.
-    </div>
-  } @else {
-    <div class="position-relative ps-4 border-start border-secondary">
-      @for (item of data.results; track item.id) {
-        <article class="position-relative mb-4 pb-3 border-bottom border-secondary-subtle">
-          <span
-            class="position-absolute top-0 start-0 translate-middle-x bg-dark border border-primary rounded-circle d-inline-flex align-items-center justify-content-center"
-            style="width: 2rem; height: 2rem; left: -1.5rem;"
-            aria-hidden="true"
-          >
-            <i class="fa {{ getTipoIcon(item.tipo) }} text-primary small"></i>
-          </span>
+    @if (!data) {
+      <div class="text-center mt-5">
+        <div class="spinner-border text-primary" role="status"></div>
+        <p class="mt-2">Cargando actividad...</p>
+      </div>
+    } @else if (data.results.length === 0) {
+      <div class="alert alert-secondary mb-0" role="status">
+        No hay actividad reciente para mostrar.
+      </div>
+    } @else {
+      <div class="position-relative ps-4 border-start border-secondary">
+        @for (item of data.results; track item.id) {
+          <article class="position-relative mb-4 pb-3 border-bottom border-secondary-subtle">
+            <span
+              class="position-absolute top-0 start-0 translate-middle-x bg-dark border border-primary rounded-circle d-inline-flex align-items-center justify-content-center"
+              style="width: 2rem; height: 2rem; left: -1.5rem;"
+              aria-hidden="true"
+            >
+              <i class="fa {{ getTipoIcon(item.tipo) }} text-primary small"></i>
+            </span>
 
-          <div class="card bg-dark border-secondary text-light">
-            <div class="card-body d-flex gap-3 align-items-start">
-              @if (!isLista(item.tipo) && getPosterUrl(item.posterPath); as posterUrl) {
-                <a
-                  [routerLink]="getActividadRoute(item)"
-                  class="flex-shrink-0"
-                  [attr.aria-label]="'Ver ' + item.tituloReferencia"
-                >
-                  <img
-                    [src]="posterUrl"
-                    [alt]="'Póster de ' + item.tituloReferencia"
-                    class="rounded object-fit-cover"
+            <div class="card bg-dark border-secondary text-light">
+              <div class="card-body d-flex gap-3 align-items-start">
+                @if (!isLista(item.tipo) && getPosterUrl(item.posterPath); as posterUrl) {
+                  <a
+                    [routerLink]="getActividadRoute(item)"
+                    class="flex-shrink-0"
+                    [attr.aria-label]="'Ver ' + item.tituloReferencia"
+                  >
+                    <img
+                      [src]="posterUrl"
+                      [alt]="'Póster de ' + item.tituloReferencia"
+                      class="rounded object-fit-cover"
+                      style="width: 60px; height: 90px;"
+                    />
+                  </a>
+                } @else {
+                  <div
+                    class="flex-shrink-0 rounded bg-secondary-subtle text-dark d-flex align-items-center justify-content-center"
                     style="width: 60px; height: 90px;"
-                  />
-                </a>
-              } @else {
-                <div
-                  class="flex-shrink-0 rounded bg-secondary-subtle text-dark d-flex align-items-center justify-content-center"
-                  style="width: 60px; height: 90px;"
-                  aria-hidden="true"
-                >
-                  <i class="fa fa-list fa-lg"></i>
-                </div>
-              }
-
-              <div class="flex-grow-1 min-w-0">
-                <div class="d-flex flex-wrap justify-content-between gap-2 mb-1">
-                    <div>
-                        <strong class="text-white">{{ item.username }}</strong>
-                        @if (item.detalleExtra) {
-                        <span class="text-secondary ms-1">{{ item.detalleExtra }}</span>
-                        }
-                        @if (item.tipo === 'BORRADA_LISTA') {
-                        <span class="fw-semibold ms-1 text-light">{{ item.tituloReferencia }}</span>
-                        } @else {
-                        <a
-                            [routerLink]="getActividadRoute(item)"
-                            class="fw-semibold ms-1 link-info text-decoration-none"
-                        >
-                            {{ item.tituloReferencia }}
-                        </a>
-                        }
-                    </div>
-                    <small class="text-secondary">
-                        {{ item.fechaCreacion | date:'dd/MM/yyyy HH:mm' }}
-                    </small>
-                </div>
-
-                @if (item.detalleExtra) {
-                  <p class="mb-0 small text-light-emphasis text-break">
-                    {{ item.detalleExtra }}
-                  </p>
+                    aria-hidden="true"
+                  >
+                    <i class="fa fa-list fa-lg"></i>
+                  </div>
                 }
+
+                <div class="flex-grow-1 min-w-0">
+                  <div class="d-flex flex-wrap justify-content-between gap-2 mb-1">
+                      <div>
+                          <strong class="text-white">{{ item.username }}</strong>
+                          @if (item.detalleExtra) {
+                          <span class="text-secondary ms-1">{{ item.detalleExtra }}</span>
+                          }
+                          @if (item.tipo === 'BORRADA_LISTA') {
+                          <span class="fw-semibold ms-1 text-light">{{ item.tituloReferencia }}</span>
+                          } @else {
+                          <a
+                              [routerLink]="getActividadRoute(item)"
+                              class="fw-semibold ms-1 link-info text-decoration-none"
+                          >
+                              {{ item.tituloReferencia }}
+                          </a>
+                          }
+                      </div>
+                      <small class="text-secondary">
+                          {{ item.fechaCreacion | date:'dd/MM/yyyy HH:mm' }}
+                      </small>
+                  </div>
+
+                  @if (item.detalleExtra) {
+                    <p class="mb-0 small text-light-emphasis text-break">
+                      {{ item.detalleExtra }}
+                    </p>
+                  }
+                </div>
               </div>
             </div>
-          </div>
-        </article>
+          </article>
+        }
+      </div>
+
+      @if (data.total_pages > 1) {
+        <app-paginator
+          [activePage]="data.page"
+          [totalPages]="data.total_pages"
+          (pageChange)="loadActividad($event)">
+        </app-paginator>
       }
-    </div>
-
-    @if (data.total_pages > 1) {
-      <nav class="d-flex justify-content-between align-items-center mt-4" aria-label="Paginación de actividad">
-        <button
-          type="button"
-          class="btn btn-outline-secondary btn-sm"
-          [disabled]="data.page <= 1"
-          (click)="loadActividad(data.page - 1)"
-        >
-          <i class="fa fa-chevron-left me-1" aria-hidden="true"></i>
-          Anterior
-        </button>
-
-        <span class="small text-secondary">
-          Página {{ data.page }} de {{ data.total_pages }}
-        </span>
-
-        <button
-          type="button"
-          class="btn btn-outline-secondary btn-sm"
-          [disabled]="data.page >= data.total_pages"
-          (click)="loadActividad(data.page + 1)"
-        >
-          Siguiente
-          <i class="fa fa-chevron-right ms-1" aria-hidden="true"></i>
-        </button>
-      </nav>
-    }
-  }
-</section>
+    } 
+  </section>
+</div>  

@@ -15,6 +15,7 @@ import { authGuard } from './core/guards/auth.guard';
 import { publicGuard } from './core/guards/public.guard';
 import { ListaDetailComponent } from './features/listas/lista-detail/lista-detail.component';
 import { ListaComponent } from './features/listas/listado-listas/lista.component';
+import { ActividadComponent } from './features/timeline/actividad.component';
 
 export const routes: Routes = [
   // Rutas públicas que NO usan el AppLayout
@@ -41,6 +42,7 @@ export const routes: Routes = [
       },
       { path: 'listas', component: ListaComponent },
       { path: 'listas/:listaId', component: ListaDetailComponent },
+      { path: 'timeline', component: ActividadComponent },
     ]
   },
 

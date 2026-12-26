@@ -3,6 +3,7 @@ import { DatePipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { HeaderComponent } from "../../shared/layout/header/header.component";
 import { NotificationService } from "../../core/services/notification.service";
+import { PaginatorComponent } from "../../shared/common/paginator/paginator.component";
 import { Paginator } from "../../core/models/paginator.model";
 import { Actividad } from "../../core/models/actividad.model";
 import { ActividadService } from "../../core/services/actividad.service";
@@ -14,7 +15,8 @@ import { ActividadService } from "../../core/services/actividad.service";
     imports: [
       HeaderComponent,
       DatePipe,
-      RouterLink
+      RouterLink,
+      PaginatorComponent
     ],
     templateUrl: './actividad.component.html'
   })
@@ -34,10 +36,13 @@ import { ActividadService } from "../../core/services/actividad.service";
     }
 
     loadActividad(page: number = 1): void {
-        this.actividadService.getTimeline(page).subscribe({
+      // Al iniciar la búsqueda/cambio de página, subimos el scroll
+      window.scrollTo(0,0);
+      
+      this.actividadService.getTimeline(page).subscribe({
             next: (actividad) => this.timeline.set(actividad),
             error: (error) => this.showErrorMessage(error?.error?.message ?? "Error al cargar la actividad en el timeline")
-        });
+      });
     }
 
     showErrorMessage(msg: string): void {
