@@ -28,7 +28,7 @@
 
             <div class="card bg-dark border-secondary text-light">
               <div class="card-body d-flex gap-3 align-items-start">
-                @if (!isLista(item.tipo) && getPosterUrl(item.posterPath); as posterUrl) {
+                @if (getPosterUrl(item.posterPath); as posterUrl) {
                   <a
                     [routerLink]="getActividadRoute(item)"
                     class="flex-shrink-0"
