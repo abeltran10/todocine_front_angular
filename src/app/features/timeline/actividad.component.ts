@@ -17,8 +17,7 @@ import { ActividadService } from "../../core/services/actividad.service";
   export class ActividadComponent implements OnInit{
         
     title: string = 'ACTIVIDAD';
-    page: number = 1;
-
+    
     timeline = signal<Paginator<Actividad> | null>(null);
 
     constructor(
