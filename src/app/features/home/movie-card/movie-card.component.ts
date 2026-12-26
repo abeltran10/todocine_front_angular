@@ -10,7 +10,7 @@ import { Movie } from '../../../core/models/movie.model';
   standalone: true,
   imports: [CommonModule],
   templateUrl: './movie-card.component.html',
-  styleUrl: '/movie-card.component.css'
+  styleUrl: './movie-card.component.css'
 })
 export class MovieCardComponent {
 
