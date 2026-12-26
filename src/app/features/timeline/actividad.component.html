@@ -55,30 +55,30 @@
                   <div class="d-flex flex-wrap justify-content-between gap-2 mb-1">
                       <div>
                           <strong class="text-white">{{ item.username }}</strong>
-                          @if (item.detalleExtra) {
-                          <span class="text-secondary ms-1">{{ item.detalleExtra }}</span>
-                          }
-                          @if (item.tipo === 'BORRADA_LISTA') {
-                          <span class="fw-semibold ms-1 text-light">{{ item.tituloReferencia }}</span>
-                          } @else {
-                          <a
+                          @if (item.detalleExtra && item.tipo !== 'BORRADA_LISTA') {
+                            <a
                               [routerLink]="getActividadRoute(item)"
                               class="fw-semibold ms-1 link-info text-decoration-none"
-                          >
-                              {{ item.tituloReferencia }}
-                          </a>
-                          }
+                            >
+                                {{ item.tituloReferencia }}
+                            </a>
+                          } 
                       </div>
                       <small class="text-secondary">
                           {{ item.fechaCreacion | date:'dd/MM/yyyy HH:mm' }}
                       </small>
                   </div>
 
-                  @if (item.detalleExtra) {
-                    <p class="mb-0 small text-light-emphasis text-break">
-                      {{ item.detalleExtra }}
-                    </p>
-                  }
+                  <div>
+                    @if (item.detalleExtra) {
+                      <p class="mb-0 small text-light-emphasis text-break">
+                        {{ item.detalleExtra }}
+                      </p>
+                    }
+                    @if (item.tipo === 'BORRADA_LISTA') {
+                      <p class="mb-0 small text-light-emphasis text-break">{{ item.tituloReferencia }}</p>
+                    }
+                  </div>
                 </div>
               </div>
             </div>
