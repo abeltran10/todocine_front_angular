@@ -4,7 +4,7 @@ export interface Actividad {
     tipo: string;
     referenciaId: number;
     tituloReferencia: string;
-    posterPath: string;
+    posterPath: string | null;
     detalleExtra: string;
     fechaCreacion: string;
 }
