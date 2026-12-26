@@ -55,7 +55,7 @@
                   <div class="d-flex flex-wrap justify-content-between gap-2 mb-1">
                       <div>
                           <strong class="text-white">{{ item.username }}</strong>
-                          @if (item.detalleExtra && item.tipo !== 'BORRADA_LISTA') {
+                          @if (item.tipo !== 'BORRADA_LISTA') {
                             <a
                               [routerLink]="getActividadRoute(item)"
                               class="fw-semibold ms-1 link-info text-decoration-none"
