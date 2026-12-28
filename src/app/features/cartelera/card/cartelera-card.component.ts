@@ -10,7 +10,7 @@ import { Cine } from '../../../core/enum/cines';
   standalone: true,
   imports: [CommonModule],
   templateUrl: './cartelera-card.component.html',
-  styleUrl: '/cartelera-card.component.css'
+  styleUrl: './cartelera-card.component.css'
 })
 export class CarteleraCardComponent {
 
