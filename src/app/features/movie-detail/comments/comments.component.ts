@@ -55,8 +55,8 @@ export class ComentariosMovieComponent implements OnInit {
     miVoto: number | null;
   } {
     const votes = comentario.votes ?? [];
-    const likes = votes.filter(v => v.voto === 1).map(v => v.username);
-    const dislikes = votes.filter(v => v.voto !== 1).map(v => v.username);
+    const likes = votes.filter(v => v.voto === 1).map(v => v.username ?? '');
+    const dislikes = votes.filter(v => v.voto !== 1).map(v => v.username ?? '');
     const actual = votes.find(v => v.username === this.currentUsername);
 
     return {
@@ -127,11 +127,8 @@ export class ComentariosMovieComponent implements OnInit {
       return;
     }
 
-    if (!this.currentUsername) return;
-
     const comentario: Comentario = {
       id: null,
-      username: this.currentUsername,
       movieId: this.movieId,
       contenido: contenidoLimpio,
       parentId: null,
@@ -172,12 +169,10 @@ export class ComentariosMovieComponent implements OnInit {
       return;
     }
 
-    if (!this.currentUsername) return;
     if (!parentId) return;
 
      const comentario: Comentario = {
       id: null,
-      username: this.currentUsername,
       movieId: this.movieId,
       contenido: contenidoLimpio,
       parentId: parentId,
@@ -217,13 +212,16 @@ export class ComentariosMovieComponent implements OnInit {
         return;
       }
 
-      if (!this.currentUsername) return;
       if (!this.comentarioEditando.id) return;
 
-      const actual = this.comentarioEditando;
       const comentarioActualizado: Comentario = {
-        ...actual,
-        contenido: contenidoLimpio        
+        id: this.comentarioEditando.id,
+        movieId: this.comentarioEditando.movieId,
+        contenido: contenidoLimpio,
+        parentId: this.comentarioEditando.parentId,
+        fecha: this.comentarioEditando.fecha,
+        hasReplies: this.comentarioEditando.hasReplies,
+        votes: this.comentarioEditando.votes,        
       };
 
       this.comentarioService.updateComentario(this.comentarioEditando.id, comentarioActualizado).subscribe({
@@ -241,11 +239,9 @@ export class ComentariosMovieComponent implements OnInit {
   }
 
  emitirVoto(comentarioId: number | null, voto: number, parentId: number | null = null): void {
-    if (!this.currentUsername) return;
     if (!comentarioId) return;
 
     const votoPayLoad: VotoComentario = {
-      username: this.currentUsername,
       comentarioId: comentarioId,
       voto: voto
     };

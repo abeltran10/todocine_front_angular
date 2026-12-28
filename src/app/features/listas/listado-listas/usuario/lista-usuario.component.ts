@@ -65,9 +65,9 @@ export class UserListasComponent implements OnInit {
   }
 
   onSubmitCrear(): void {
-    if (this.listaActual.nombre && this.listaActual.descripcion && this.usuario) {
+    if (this.listaActual.nombre && this.listaActual.descripcion) {
       
-      this.listaService.crearLista({ ... this.listaActual, username: this.usuario.username }).subscribe({
+      this.listaService.crearLista(this.listaActual).subscribe({
         next: () => {
           this.setSuccessMessage('Lista creada con éxito');
           
@@ -88,9 +88,9 @@ export class UserListasComponent implements OnInit {
   }
 
   onSubmitEditar(): void {
-    if (this.listaActual.id && this.listaActual.nombre && this.listaActual.descripcion && this.usuario) {
+    if (this.listaActual.id && this.listaActual.nombre && this.listaActual.descripcion) {
       
-      this.listaService.editarLista(this.listaActual.id, {... this.listaActual, username: this.usuario.username}).subscribe({
+      this.listaService.editarLista(this.listaActual.id, this.listaActual).subscribe({
         next: () => {
           this.setSuccessMessage('Lista editada con éxito');
         
