@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, output, Output, signal } from '@angular/core';
+import { Component, Input, OnInit, output, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Valoracion } from '../../../../core/models/valoracion.model';

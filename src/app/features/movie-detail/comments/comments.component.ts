@@ -1,9 +1,8 @@
-import { Component, computed, Input, input, OnInit, output, signal } from '@angular/core';
+import { Component, Input, OnInit, output, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Comentario } from '../../../core/models/comentario.model';
 import { ComentarioService } from '../../../core/services/comentario.service';
-import { NotificationService } from '../../../core/services/notification.service';
 import { MovieComentarioService } from '../../../core/services/movieComentario.service';
 import { VotoComentario } from '../../../core/models/votoComentario.model';
 
