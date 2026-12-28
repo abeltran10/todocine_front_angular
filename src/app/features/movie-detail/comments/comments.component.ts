@@ -55,8 +55,8 @@ export class ComentariosMovieComponent implements OnInit {
     miVoto: number | null;
   } {
     const votes = comentario.votes ?? [];
-    const likes = votes.filter(v => v.voto === 1).map(v => v.username ?? '');
-    const dislikes = votes.filter(v => v.voto !== 1).map(v => v.username ?? '');
+    const likes = votes.filter(v => v.voto === 1).map(v => v.username);
+    const dislikes = votes.filter(v => v.voto !== 1).map(v => v.username);
     const actual = votes.find(v => v.username === this.currentUsername);
 
     return {
@@ -239,9 +239,11 @@ export class ComentariosMovieComponent implements OnInit {
   }
 
  emitirVoto(comentarioId: number | null, voto: number, parentId: number | null = null): void {
+    if (!this.currentUsername) return;
     if (!comentarioId) return;
 
     const votoPayLoad: VotoComentario = {
+      username: this.currentUsername,
       comentarioId: comentarioId,
       voto: voto
     };

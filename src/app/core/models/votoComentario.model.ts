@@ -1,5 +1,5 @@
 export interface VotoComentario {
-   username?: string;
+   username: string;
    comentarioId: number;
    voto: number; 
 }   
