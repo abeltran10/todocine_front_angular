@@ -77,7 +77,6 @@ export class ListaComentariosComponent implements OnInit {
 
     const nuevaValoracion: Valoracion = {
       listaId: id,
-      username: this.usuario.username,
       puntuacion: this.nuevaPuntuacion,
       comentario: this.nuevoComentario,
       fecha: ''
