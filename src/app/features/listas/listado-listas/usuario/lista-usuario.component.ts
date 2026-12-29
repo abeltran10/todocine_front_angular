@@ -83,7 +83,7 @@ export class UserListasComponent implements OnInit {
 
   prepareLista(lista: any) {
     this.esEdicion.set(true);
-    // Clonamos el objeto para no modificar la card directamente hasta guardar
+    
     this.listaActual = {
       id: lista.id,
       nombre: lista.nombre,
