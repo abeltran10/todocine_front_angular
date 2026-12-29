@@ -29,7 +29,7 @@ export class UserListasComponent implements OnInit {
   success = output<string>();
   error = output<string>();
 
-  listaActual = { id: null, nombre: '', descripcion: '' };
+  listaActual = { id: null, nombre: '', descripcion: '', publica: false };
   esEdicion = signal<boolean>(false);
 
   constructor(private listaService: ListaService,
@@ -84,7 +84,12 @@ export class UserListasComponent implements OnInit {
   prepareLista(lista: any) {
     this.esEdicion.set(true);
     // Clonamos el objeto para no modificar la card directamente hasta guardar
-    this.listaActual = { ...lista }; 
+    this.listaActual = {
+      id: lista.id,
+      nombre: lista.nombre,
+      descripcion: lista.descripcion,
+      publica: lista.publica   
+    }; 
   }
 
   onSubmitEditar(): void {
@@ -105,7 +110,7 @@ export class UserListasComponent implements OnInit {
   }
 
   limpiarFormulario() {
-    this.listaActual = { id: null, nombre: '', descripcion: '' };
+    this.listaActual = { id: null, nombre: '', descripcion: '', publica: false };
   }
 
   onDeleteLista(listaId: number) {
