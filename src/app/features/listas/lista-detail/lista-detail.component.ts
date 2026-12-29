@@ -121,7 +121,14 @@ export class ListaDetailComponent implements OnInit {
   onEditar(isPublica: boolean): void {
       const currentList = this.lista();
       if (currentList && currentList.id) {
-          this.listaService.editarLista(currentList.id, {...currentList, publica: isPublica}).subscribe({
+          const lista: Lista = {
+            id: currentList.id,
+            nombre: currentList.nombre,
+            descripcion: currentList.descripcion,
+            publica: isPublica
+          };
+
+          this.listaService.editarLista(currentList.id, lista).subscribe({
             next: () => {
                 this.notificationService.showSuccess(isPublica ? 'Lista publicada con éxito' : 'Lista ocultada con exito');
                 this.loadLista();

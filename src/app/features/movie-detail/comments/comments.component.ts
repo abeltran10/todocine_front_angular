@@ -1,9 +1,8 @@
-import { Component, computed, Input, input, OnInit, output, signal } from '@angular/core';
+import { Component, Input, OnInit, output, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Comentario } from '../../../core/models/comentario.model';
 import { ComentarioService } from '../../../core/services/comentario.service';
-import { NotificationService } from '../../../core/services/notification.service';
 import { MovieComentarioService } from '../../../core/services/movieComentario.service';
 import { VotoComentario } from '../../../core/models/votoComentario.model';
 
@@ -127,11 +126,8 @@ export class ComentariosMovieComponent implements OnInit {
       return;
     }
 
-    if (!this.currentUsername) return;
-
     const comentario: Comentario = {
       id: null,
-      username: this.currentUsername,
       movieId: this.movieId,
       contenido: contenidoLimpio,
       parentId: null,
@@ -172,12 +168,10 @@ export class ComentariosMovieComponent implements OnInit {
       return;
     }
 
-    if (!this.currentUsername) return;
     if (!parentId) return;
 
      const comentario: Comentario = {
       id: null,
-      username: this.currentUsername,
       movieId: this.movieId,
       contenido: contenidoLimpio,
       parentId: parentId,
@@ -217,13 +211,16 @@ export class ComentariosMovieComponent implements OnInit {
         return;
       }
 
-      if (!this.currentUsername) return;
       if (!this.comentarioEditando.id) return;
 
-      const actual = this.comentarioEditando;
       const comentarioActualizado: Comentario = {
-        ...actual,
-        contenido: contenidoLimpio        
+        id: this.comentarioEditando.id,
+        movieId: this.comentarioEditando.movieId,
+        contenido: contenidoLimpio,
+        parentId: this.comentarioEditando.parentId,
+        fecha: this.comentarioEditando.fecha,
+        hasReplies: this.comentarioEditando.hasReplies,
+        votes: this.comentarioEditando.votes,        
       };
 
       this.comentarioService.updateComentario(this.comentarioEditando.id, comentarioActualizado).subscribe({

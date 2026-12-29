@@ -5,7 +5,7 @@ import { CardListaComponent } from '../card/publica/lista-card-publica.component
 import { PaginatorComponent } from '../../../../shared/common/paginator/paginator.component';
 import { Paginator } from '../../../../core/models/paginator.model';
 import { Lista } from '../../../../core/models/lista.model';
-import { BehaviorSubject } from 'rxjs';
+
 import { ListaService } from '../../../../core/services/lista.service';
 
 

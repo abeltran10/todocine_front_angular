@@ -9,7 +9,7 @@ import { Ganador } from '../../../../core/models/ganador.model';
   standalone: true,
   imports: [CommonModule],
   templateUrl: './ganador.component.html',
-  styleUrl: '/ganador.component.css'
+  styleUrl: './ganador.component.css'
 })
 export class GanadorComponent {
 

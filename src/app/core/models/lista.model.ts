@@ -4,6 +4,6 @@ export interface Lista {
   id?: number | null;
   nombre: string;
   descripcion: string;
-  username: string;
+  username?: string;
   publica?: boolean;
 }

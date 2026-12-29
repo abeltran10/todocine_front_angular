@@ -19,7 +19,7 @@ import { AuthService } from '../../../core/services/auth.service';
     RouterModule
   ],
   templateUrl: './navigation-bar.component.html',
-  styleUrl: '/navigation-bar.component.css'
+  styleUrl: './navigation-bar.component.css'
 })
 export class NavigationBarComponent implements OnInit {
 
