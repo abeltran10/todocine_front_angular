@@ -1,0 +1,12 @@
+.follow-trigger-wrapper {
+  position: relative;
+  display: inline-block;
+}
+
+.follow-popover {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 0;
+  min-width: 195px;
+  z-index: 1060;
+}
