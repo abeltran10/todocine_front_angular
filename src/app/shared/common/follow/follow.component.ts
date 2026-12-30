@@ -1,5 +1,5 @@
 import { Component, Input, OnDestroy, signal } from '@angular/core';
-import { SeguidosService } from '../../../core/services/seguidos.service';
+import { UsuarioSeguidoresService } from '../../../core/services/usuarioSeguidores.service';
 
 @Component({
   selector: 'app-usuario-follow-popover',
@@ -15,7 +15,7 @@ export class FollowComponent implements OnDestroy {
   abierto = signal(false);
   private timeoutId: ReturnType<typeof setTimeout> | null = null;
 
-  constructor(private seguidorService: SeguidosService) {}
+  constructor(private seguidorService: UsuarioSeguidoresService) {}
 
   get esPropioUsuario(): boolean {
     return !!this.currentUsername && this.currentUsername === this.username;

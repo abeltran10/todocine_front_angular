@@ -11,8 +11,8 @@ export interface FollowState {
 }
 
 @Injectable({ providedIn: 'root' })
-export class SeguidosService {
-  private baseUrl = `${environment}/usuarios`; 
+export class UsuarioSeguidoresService {
+  private baseUrl = `${environment.apiUrl}/usuarios`; 
   private readonly estados = signal<Map<string, FollowState>>(new Map());
 
   constructor(private http: HttpClient) {}
@@ -50,7 +50,7 @@ export class SeguidosService {
 
   toggleFollow(username: string): void {
     const actual = this.getEstado(username);
-    const payload = {siguiendo: actual.siguiendo};
+    const payload = {siguiendo: !actual.siguiendo};
 
     this.setEstado(username, { ...actual, cargando: true, error: undefined });
 
