@@ -9,7 +9,6 @@
   </app-movie>
   <app-comentarios-movie
     [movieId]="movie.id"
-    [currentUsername]="usuario ? usuario.username : null"
     (errorMessage)="showError($event)"
   />
 } @else {

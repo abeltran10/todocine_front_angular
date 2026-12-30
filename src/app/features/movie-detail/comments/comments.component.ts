@@ -5,6 +5,8 @@ import { Comentario } from '../../../core/models/comentario.model';
 import { ComentarioService } from '../../../core/services/comentario.service';
 import { MovieComentarioService } from '../../../core/services/movieComentario.service';
 import { VotoComentario } from '../../../core/models/votoComentario.model';
+import { User } from '../../../core/models/user.model';
+import { AuthService } from '../../../core/services/auth.service';
 
 @Component({
   selector: 'app-comentarios-movie',
@@ -15,7 +17,7 @@ import { VotoComentario } from '../../../core/models/votoComentario.model';
 })
 export class ComentariosMovieComponent implements OnInit {
   @Input() movieId!: number;
-  @Input() currentUsername!: string | null;
+  usuario!: User | null;
 
   comentarios = signal<Comentario[]>([]);
 
@@ -35,9 +37,11 @@ export class ComentariosMovieComponent implements OnInit {
 
   constructor(
     private comentarioService: ComentarioService,
-    private movieComentarioService: MovieComentarioService) {}
+    private movieComentarioService: MovieComentarioService,
+    private authService: AuthService) {}
 
     ngOnInit(): void {
+      this.usuario = this.authService.currentUser;
       this.loadComentariosByMovie();
     }
   
@@ -56,7 +60,7 @@ export class ComentariosMovieComponent implements OnInit {
     const votes = comentario.votes ?? [];
     const likes = votes.filter(v => v.voto === 1).map(v => v.username ?? '');
     const dislikes = votes.filter(v => v.voto !== 1).map(v => v.username ?? '');
-    const actual = votes.find(v => v.username === this.currentUsername);
+    const actual = votes.find(v => v.username === this.usuario?.username);
 
     return {
       likes,
@@ -238,7 +242,7 @@ export class ComentariosMovieComponent implements OnInit {
   }
 
  emitirVoto(comentarioId: number | null, voto: number, parentId: number | null = null): void {
-    if (!this.currentUsername) return;
+    if (!this.usuario) return;
     if (!comentarioId) return;
 
     const votoPayLoad: VotoComentario = {
