@@ -7,6 +7,9 @@ import { PaginatorComponent } from "../../shared/common/paginator/paginator.comp
 import { Paginator } from "../../core/models/paginator.model";
 import { Actividad } from "../../core/models/actividad.model";
 import { ActividadService } from "../../core/services/actividad.service";
+import { User } from "../../core/models/user.model";
+import { AuthService } from "../../core/services/auth.service";
+import { FollowComponent } from "../../shared/common/follow/follow.component";
 
 
 @Component({
@@ -16,22 +19,26 @@ import { ActividadService } from "../../core/services/actividad.service";
       HeaderComponent,
       DatePipe,
       RouterLink,
-      PaginatorComponent
+      PaginatorComponent,
+      FollowComponent
     ],
     templateUrl: './actividad.component.html'
   })
   export class ActividadComponent implements OnInit{
-        
+    usuario!: User | null;    
+
     title: string = 'ACTIVIDAD';
     
     timeline = signal<Paginator<Actividad> | null>(null);
 
     constructor(
         private actividadService: ActividadService,
-        private notificationService: NotificationService
+        private notificationService: NotificationService,
+        private authService: AuthService
       ) {}
 
     ngOnInit(): void {
+        this.usuario = this.authService.currentUser;
         this.loadActividad(1);
     }
 

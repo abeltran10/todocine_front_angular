@@ -6,11 +6,13 @@ import { User } from '../../../../core/models/user.model';
 
 import { ListaService } from '../../../../core/services/lista.service';
 
+import { FollowComponent } from '../../../../shared/common/follow/follow.component';
+
 
 @Component({
   selector: 'app-lista-comentarios',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, FollowComponent],
   templateUrl: './lista-comentarios.component.html',
 })
 export class ListaComentariosComponent implements OnInit {

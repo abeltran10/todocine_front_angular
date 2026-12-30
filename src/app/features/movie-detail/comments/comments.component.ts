@@ -7,11 +7,12 @@ import { MovieComentarioService } from '../../../core/services/movieComentario.s
 import { VotoComentario } from '../../../core/models/votoComentario.model';
 import { User } from '../../../core/models/user.model';
 import { AuthService } from '../../../core/services/auth.service';
+import { FollowComponent } from '../../../shared/common/follow/follow.component';
 
 @Component({
   selector: 'app-comentarios-movie',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, FollowComponent],
   templateUrl: './comments.component.html',
   styleUrl: './comments.component.css'
 })

@@ -8,7 +8,7 @@ import { SeguidosService } from '../../../core/services/seguidos.service';
   styleUrl: './follow.component.css',
 })
 export class FollowComponent implements OnDestroy {
-  @Input({ required: true }) username!: string;
+  @Input({ required: true }) username!: string | undefined;
   @Input() currentUsername: string | null = null;
   @Input() textClass = 'text-light';
 
@@ -44,6 +44,7 @@ export class FollowComponent implements OnDestroy {
   }
 
   get followEstado(): any {
+    if (!this.username) return;
     return this.seguidorService.getEstado(this.username);
   }
 
