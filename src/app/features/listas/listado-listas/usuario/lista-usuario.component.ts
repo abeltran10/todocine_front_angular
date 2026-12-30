@@ -29,7 +29,7 @@ export class UserListasComponent implements OnInit {
   success = output<string>();
   error = output<string>();
 
-  listaActual = { id: null, nombre: '', descripcion: '', publica: false };
+  listaActual: Lista = { id: null, nombre: '', descripcion: '' };
   esEdicion = signal<boolean>(false);
 
   constructor(private listaService: ListaService,
@@ -110,7 +110,7 @@ export class UserListasComponent implements OnInit {
   }
 
   limpiarFormulario() {
-    this.listaActual = { id: null, nombre: '', descripcion: '', publica: false };
+    this.listaActual = { id: null, nombre: '', descripcion: '' };
   }
 
   onDeleteLista(listaId: number) {
