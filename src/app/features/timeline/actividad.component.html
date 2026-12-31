@@ -58,17 +58,12 @@
                             [username]="item.username"
                             [currentUsername]="usuario?.username ?? null"
                           />
-                          @if (item.tipo === 'BORRADA_LISTA') {
-                            <span class="fw-semibold ms-1 text-light">{{ item.tituloReferencia }}</span>
-                          }
-                          @else {
-                            <a
+                          <a
                               [routerLink]="getActividadRoute(item)"
                               class="fw-semibold ms-1 link-info text-decoration-none"
-                            >
-                                {{ item.tituloReferencia }}
-                            </a>
-                          } 
+                          >
+                              {{ item.tituloReferencia }}
+                          </a> 
                       </div>
                       <small class="text-secondary">
                           {{ item.fechaCreacion | date:'dd/MM/yyyy HH:mm' }}
