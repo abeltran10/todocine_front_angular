@@ -1,0 +1,59 @@
+<span
+  class="follow-trigger-wrapper"
+  (mouseenter)="abrir()"
+  (mouseleave)="programarCierre()"
+>
+  <button
+    type="button"
+    class="btn btn-link p-0 align-baseline fw-bold text-decoration-none"
+    [class]="textClass"
+    (focus)="abrir()"
+    (blur)="programarCierre()"
+  >
+    {{ username }}
+  </button>
+
+  @if (abierto() && !esPropioUsuario) {
+    @let estado = followEstado;
+
+    <div
+      class="follow-popover card bg-dark text-light border-secondary shadow"
+      role="tooltip"
+      (mouseenter)="abrir()"
+      (mouseleave)="programarCierre()"
+    >
+      <div class="card-body p-2 d-flex flex-column gap-2">
+        <div class="d-flex align-items-center justify-content-between gap-2">
+          <span class="fw-semibold text-truncate">{{ username }}</span>
+          <span class="badge {{ estado.siguiendo ? 'bg-success' : 'bg-secondary' }}">
+            {{ estado.siguiendo ? 'Siguiendo' : 'No lo sigues' }}
+          </span>
+        </div>
+
+        @if (estado.error) {
+          <small class="text-danger">{{ estado.error }}</small>
+        }
+
+        <button
+          type="button"
+          class="btn btn-sm w-100"
+          [class.btn-outline-light]="estado.siguiendo"
+          [class.btn-primary]="!estado.siguiendo"
+          [disabled]="estado.cargando"
+          (click)="onToggleFollow($event)"
+        >
+          @if (estado.cargando) {
+            <i class="fa fa-spinner fa-spin me-1" aria-hidden="true"></i>
+            <span>Actualizando...</span>
+          } @else if (estado.siguiendo) {
+            <i class="fa fa-user-times me-1" aria-hidden="true"></i>
+            <span>Dejar de seguir</span>
+          } @else {
+            <i class="fa fa-user-plus me-1" aria-hidden="true"></i>
+            <span>Seguir</span>
+          }
+        </button>
+      </div>
+    </div>
+  }
+</span>

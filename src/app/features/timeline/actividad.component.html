@@ -54,7 +54,10 @@
                 <div class="flex-grow-1 min-w-0">
                   <div class="d-flex flex-wrap justify-content-between gap-2 mb-1">
                       <div>
-                          <strong class="text-white">{{ item.username }}</strong>
+                          <app-usuario-follow-popover
+                            [username]="item.username"
+                            [currentUsername]="usuario?.username ?? null"
+                          />
                           @if (item.tipo === 'BORRADA_LISTA') {
                             <span class="fw-semibold ms-1 text-light">{{ item.tituloReferencia }}</span>
                           }
