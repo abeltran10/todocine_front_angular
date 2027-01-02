@@ -11,11 +11,11 @@ import { CreateAccountComponent } from './features/create-account/create-account
 import { CarteleraComponent } from './features/cartelera/cartelera.component';
 import { GanadorAnyadirComponent } from './features/premios/ganador-form/ganador-anyadir.component';
 import { AppLayoutComponent } from './shared/layout/app/app-layout.component';
-
 import { authGuard } from './core/guards/auth.guard';
 import { publicGuard } from './core/guards/public.guard';
 import { ListaDetailComponent } from './features/listas/lista-detail/lista-detail.component';
 import { ListaComponent } from './features/listas/listado-listas/lista.component';
+import { ActividadComponent } from './features/timeline/actividad.component';
 
 export const routes: Routes = [
   // Rutas públicas que NO usan el AppLayout
@@ -42,6 +42,7 @@ export const routes: Routes = [
       },
       { path: 'listas', component: ListaComponent },
       { path: 'listas/:listaId', component: ListaDetailComponent },
+      { path: 'timeline', component: ActividadComponent },
     ]
   },
 

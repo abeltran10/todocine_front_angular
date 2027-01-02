@@ -1,22 +1,24 @@
-import { Component, computed, Input, input, OnInit, output, signal } from '@angular/core';
+import { Component, Input, OnInit, output, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Comentario } from '../../../core/models/comentario.model';
 import { ComentarioService } from '../../../core/services/comentario.service';
-import { NotificationService } from '../../../core/services/notification.service';
 import { MovieComentarioService } from '../../../core/services/movieComentario.service';
 import { VotoComentario } from '../../../core/models/votoComentario.model';
+import { User } from '../../../core/models/user.model';
+import { AuthService } from '../../../core/services/auth.service';
+import { FollowComponent } from '../../../shared/common/follow/follow.component';
 
 @Component({
   selector: 'app-comentarios-movie',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, FollowComponent],
   templateUrl: './comments.component.html',
   styleUrl: './comments.component.css'
 })
 export class ComentariosMovieComponent implements OnInit {
   @Input() movieId!: number;
-  @Input() currentUsername!: string | null;
+  usuario!: User | null;
 
   comentarios = signal<Comentario[]>([]);
 
@@ -36,9 +38,11 @@ export class ComentariosMovieComponent implements OnInit {
 
   constructor(
     private comentarioService: ComentarioService,
-    private movieComentarioService: MovieComentarioService) {}
+    private movieComentarioService: MovieComentarioService,
+    private authService: AuthService) {}
 
     ngOnInit(): void {
+      this.usuario = this.authService.currentUser;
       this.loadComentariosByMovie();
     }
   
@@ -55,9 +59,9 @@ export class ComentariosMovieComponent implements OnInit {
     miVoto: number | null;
   } {
     const votes = comentario.votes ?? [];
-    const likes = votes.filter(v => v.voto === 1).map(v => v.username);
-    const dislikes = votes.filter(v => v.voto !== 1).map(v => v.username);
-    const actual = votes.find(v => v.username === this.currentUsername);
+    const likes = votes.filter(v => v.voto === 1).map(v => v.username ?? '');
+    const dislikes = votes.filter(v => v.voto !== 1).map(v => v.username ?? '');
+    const actual = votes.find(v => v.username === this.usuario?.username);
 
     return {
       likes,
@@ -127,11 +131,8 @@ export class ComentariosMovieComponent implements OnInit {
       return;
     }
 
-    if (!this.currentUsername) return;
-
     const comentario: Comentario = {
       id: null,
-      username: this.currentUsername,
       movieId: this.movieId,
       contenido: contenidoLimpio,
       parentId: null,
@@ -172,12 +173,10 @@ export class ComentariosMovieComponent implements OnInit {
       return;
     }
 
-    if (!this.currentUsername) return;
     if (!parentId) return;
 
      const comentario: Comentario = {
       id: null,
-      username: this.currentUsername,
       movieId: this.movieId,
       contenido: contenidoLimpio,
       parentId: parentId,
@@ -217,13 +216,16 @@ export class ComentariosMovieComponent implements OnInit {
         return;
       }
 
-      if (!this.currentUsername) return;
       if (!this.comentarioEditando.id) return;
 
-      const actual = this.comentarioEditando;
       const comentarioActualizado: Comentario = {
-        ...actual,
-        contenido: contenidoLimpio        
+        id: this.comentarioEditando.id,
+        movieId: this.comentarioEditando.movieId,
+        contenido: contenidoLimpio,
+        parentId: this.comentarioEditando.parentId,
+        fecha: this.comentarioEditando.fecha,
+        hasReplies: this.comentarioEditando.hasReplies,
+        votes: this.comentarioEditando.votes,        
       };
 
       this.comentarioService.updateComentario(this.comentarioEditando.id, comentarioActualizado).subscribe({
@@ -241,11 +243,10 @@ export class ComentariosMovieComponent implements OnInit {
   }
 
  emitirVoto(comentarioId: number | null, voto: number, parentId: number | null = null): void {
-    if (!this.currentUsername) return;
+    if (!this.usuario) return;
     if (!comentarioId) return;
 
     const votoPayLoad: VotoComentario = {
-      username: this.currentUsername,
       comentarioId: comentarioId,
       voto: voto
     };

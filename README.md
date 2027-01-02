@@ -151,6 +151,13 @@ This will compile your project and store the build artifacts in the `dist/` dire
 
 ![user opinions](ui-screenshots/user_opinions.png)
 
+### Timeline
+
+![activity](ui-screenshots/timeline.jpg)
+
+### Follow User Popup
+![follow user](ui-screenshots/follow_user.jpg)
+
 
 
 

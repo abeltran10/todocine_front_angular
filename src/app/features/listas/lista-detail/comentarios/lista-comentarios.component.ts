@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, output, Output, signal } from '@angular/core';
+import { Component, Input, OnInit, output, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Valoracion } from '../../../../core/models/valoracion.model';
@@ -6,11 +6,13 @@ import { User } from '../../../../core/models/user.model';
 
 import { ListaService } from '../../../../core/services/lista.service';
 
+import { FollowComponent } from '../../../../shared/common/follow/follow.component';
+
 
 @Component({
   selector: 'app-lista-comentarios',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, FollowComponent],
   templateUrl: './lista-comentarios.component.html',
 })
 export class ListaComentariosComponent implements OnInit {
@@ -77,7 +79,6 @@ export class ListaComentariosComponent implements OnInit {
 
     const nuevaValoracion: Valoracion = {
       listaId: id,
-      username: this.usuario.username,
       puntuacion: this.nuevaPuntuacion,
       comentario: this.nuevoComentario,
       fecha: ''

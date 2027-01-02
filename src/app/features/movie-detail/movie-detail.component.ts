@@ -65,7 +65,6 @@ export class MovieDetailComponent implements OnInit {
       if (!this.usuario) return;
 
       const usuarioMovie: UsuarioMovie = {
-        username: this.usuario.username,
         movieId: movie.id,
         vista: movie.vista,
         favoritos: movie.favoritos,
@@ -90,7 +89,6 @@ export class MovieDetailComponent implements OnInit {
     if (!this.usuario) return;
 
     const usuarioMovie: UsuarioMovie = {
-        username: this.usuario.username,
         movieId: movie.id,
         vista: false,
         favoritos,
@@ -119,7 +117,6 @@ export class MovieDetailComponent implements OnInit {
        if (!this.usuario) return;
 
        const usuarioMovie: UsuarioMovie = {
-        username: this.usuario.username,
         movieId: movie.id,
         vista: isVista,
         favoritos: movie.favoritos,

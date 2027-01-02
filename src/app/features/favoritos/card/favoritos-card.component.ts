@@ -9,7 +9,7 @@ import { MovieDetail } from '../../../core/models/movieDetail.model';
   standalone: true,
   imports: [CommonModule],
   templateUrl: './favoritos-card.component.html',
-  styleUrl: '/favoritos-card.component.css'
+  styleUrl: './favoritos-card.component.css'
  })
 export class FavoritosCardComponent {
 

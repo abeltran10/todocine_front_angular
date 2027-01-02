@@ -49,7 +49,10 @@
 
       <div class="border-bottom pb-3 mb-3">
         <div class="d-flex justify-content-between align-items-center mb-1">
-          <strong class="text-light">{{ item.username }}</strong>
+          <app-usuario-follow-popover
+            [username]="item.username"
+            [currentUsername]="usuario?.username ?? null"
+          />
           <small class="text-muted">{{ item.fecha | date:'dd/MM/yyyy HH:mm' }}</small>
         </div>
 
@@ -137,7 +140,7 @@
           }
 
            <!-- Botón Editar (solo si item.id existe y coincide con currentUsername) -->
-          @if (item.id != null && item.username === currentUsername) {
+          @if (item.id != null && item.username === usuario?.username) {
             <button
               type="button"
               class="btn btn-link btn-sm text-decoration-none ps-1"
@@ -149,7 +152,7 @@
           }
 
           <!-- Botón Eliminar -->
-           @if (item.username === currentUsername) {
+           @if (item.username === usuario?.username) {
               <button
                 type="button"
                 class="btn btn-link btn-sm text-danger text-decoration-none ps-1"

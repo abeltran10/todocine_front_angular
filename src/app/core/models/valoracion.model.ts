@@ -1,6 +1,6 @@
 export interface Valoracion {
   listaId: number;
-  username: string;
+  username?: string;
   puntuacion: number; 
   comentario: string;
   fecha: string;

@@ -2,7 +2,7 @@ import { VotoComentario } from "./votoComentario.model";
 
 export interface Comentario {
    id: number | null;
-   username: string;
+   username?: string;
    movieId: number;
    contenido: string;
    fecha: string | null;

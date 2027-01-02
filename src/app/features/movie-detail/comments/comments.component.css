@@ -1,6 +1,6 @@
 .comentarios-scroll {
-  max-height: 360px;
-  overflow-y: auto;
+  position: relative;
+  z-index: 1;
 }
 
 .voto-wrapper {
