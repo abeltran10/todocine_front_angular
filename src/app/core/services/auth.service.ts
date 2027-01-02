@@ -1,11 +1,12 @@
-import { Injectable, signal } from '@angular/core';
+import { inject, Injectable, signal } from '@angular/core';
 import { User } from '../models/user.model'; // Asegura la ruta de tu modelo
+import { UsuarioSeguidoresService } from './usuarioSeguidores.service';
 
 @Injectable({
   providedIn: 'root'
 })
 export class AuthService {
-  
+  private seguidoresService = inject(UsuarioSeguidoresService);
   private userSignal = signal<User | null>(this.getInitialUser());
   public user = this.userSignal.asReadonly();
 
@@ -30,6 +31,7 @@ export class AuthService {
   logout(): void {
     localStorage.removeItem('loggedUserToken');
     localStorage.removeItem('loggedUser');
+    this.seguidoresService.limpiarCache();
     this.userSignal.set(null); 
   }
 

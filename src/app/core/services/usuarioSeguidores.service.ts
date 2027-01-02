@@ -26,6 +26,10 @@ export class UsuarioSeguidoresService {
     );
   }
 
+  limpiarCache(): void {
+    this.estados.set(new Map());
+  }
+
   cargarEstadoSiFalta(username: string): void {
     const actual = this.estados().get(username);
     if (actual || !username) return;
@@ -36,7 +40,7 @@ export class UsuarioSeguidoresService {
       .get<Seguidor>(`${this.baseUrl}/${username}/siguiendo`)
       .subscribe({
         next: (response) => {
-          this.setEstado(username, { siguiendo: !!response.siguiendo, cargando: false });
+          this.setEstado(username, { siguiendo: response.siguiendo, cargando: false });
         },
         error: () => {
           this.setEstado(username, {
