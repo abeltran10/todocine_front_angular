@@ -153,10 +153,10 @@ This will compile your project and store the build artifacts in the `dist/` dire
 
 ### Timeline
 
-![activity](ui-screenshots/timeline.jpg)
+![activity](ui-screenshots/timeline.png)
 
 ### Follow User Popup
-![follow user](ui-screenshots/follow_user.jpg)
+![follow user](ui-screenshots/follow_user.png)
 
 
 
